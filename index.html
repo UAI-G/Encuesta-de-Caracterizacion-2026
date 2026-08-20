@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAI · Caracterización Estudiantil 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --teal-deep: #0a3a3f;
+  --teal-mid: #1d6068;
+  --teal-light: #4ba3a8;
+  --teal-pale: #b8dde0;
+  --cream: #f7f5f0;
+  --paper: #fafaf7;
+  --ink: #1a1a1a;
+  --ink-soft: #555;
+  --ink-fade: #888;
+  --line: #e5e3dd;
+  --accent-warm: #c97f4a;
+  --accent-rose: #b85470;
+  --accent-gold: #c8a256;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top bar */
+.topbar {
+  background: var(--teal-deep);
+  color: white;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.topbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.topbar .logo-mark {
+  background: var(--teal-light);
+  color: var(--teal-deep);
+  padding: 4px 8px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.topbar .meta {
+  color: var(--teal-pale);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-mid) 60%, var(--teal-light) 130%);
+  color: white;
+  padding: 80px 60px 90px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(184,221,224,0.15) 0%, transparent 70%);
+}
+.hero-tag {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teal-pale);
+  margin-bottom: 24px;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 6vw, 86px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+  position: relative;
+  max-width: 1100px;
+}
+.hero h1 em {
+  color: var(--teal-pale);
+  font-weight: 500;
+}
+.hero p.subtitle {
+  font-size: 16px;
+  max-width: 700px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 56px;
+  position: relative;
+  line-height: 1.55;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 60px;
+  max-width: 1000px;
+  position: relative;
+}
+.hero-stat {
+  position: relative;
+}
+.hero-stat .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.hero-stat .label {
+  margin-top: 14px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal-pale);
+  font-weight: 500;
+}
+
+/* Nav */
+.nav {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding: 0 60px;
+  display: flex;
+  gap: 36px;
+  overflow-x: auto;
+}
+.nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 18px 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav a:hover { color: var(--teal-mid); }
+.nav a.active {
+  color: var(--teal-mid);
+  border-bottom-color: var(--teal-mid);
+}
+
+/* Section */
+.section {
+  padding: 90px 60px 30px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+.section-tag {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 4.5vw, 64px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.section-title em {
+  color: var(--teal-mid);
+  font-weight: 500;
+}
+.section-desc {
+  font-size: 15px;
+  color: var(--ink-soft);
+  max-width: 680px;
+  margin-bottom: 50px;
+  line-height: 1.65;
+}
+
+/* Cards grid */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1100px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .hero, .section, .nav { padding-left: 24px; padding-right: 24px; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 32px;
+  position: relative;
+  transition: all 0.25s;
+}
+.card:hover {
+  border-color: var(--teal-light);
+  box-shadow: 0 8px 30px rgba(10,58,63,0.06);
+}
+.card-icon {
+  width: 38px;
+  height: 38px;
+  background: rgba(75,163,168,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  color: var(--teal-mid);
+}
+.card-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-fade);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.card-num.small { font-size: 38px; }
+.card-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.card-sub strong { color: var(--teal-mid); font-weight: 600; }
+
+.card-chart {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 32px;
+}
+.card-chart h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.card-chart .h3-sub {
+  font-size: 12px;
+  color: var(--ink-fade);
+  margin-bottom: 24px;
+  letter-spacing: 0.05em;
+}
+.chart-wrap {
+  position: relative;
+  height: 280px;
+}
+.chart-wrap.tall { height: 380px; }
+.chart-wrap.taller { height: 460px; }
+.chart-wrap.tallest { height: 600px; }
+
+/* Highlight */
+.highlight {
+  background: var(--teal-deep);
+  color: white;
+  padding: 48px;
+  margin: 32px 0;
+  position: relative;
+  overflow: hidden;
+}
+.highlight::before {
+  content: '';
+  position: absolute;
+  right: -50px; top: -50px;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(184,221,224,0.1) 0%, transparent 70%);
+}
+.highlight-tag {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teal-pale);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.highlight h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+  position: relative;
+  max-width: 900px;
+}
+.highlight p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.85);
+  max-width: 800px;
+  line-height: 1.65;
+  position: relative;
+}
+.highlight em { color: var(--teal-pale); font-style: italic; }
+
+/* Insight box */
+.insight {
+  background: white;
+  border-left: 3px solid var(--teal-mid);
+  padding: 24px 28px;
+  margin: 24px 0;
+}
+.insight .insight-tag {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal-mid);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.insight p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+.insight p strong { color: var(--ink); }
+
+/* Bar list */
+.bar-list { list-style: none; }
+.bar-list li {
+  margin-bottom: 14px;
+}
+.bar-list .bl-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.bar-list .bl-label {
+  color: var(--ink);
+  font-weight: 500;
+  flex: 1;
+  margin-right: 14px;
+}
+.bar-list .bl-num {
+  color: var(--ink-fade);
+  font-feature-settings: 'tnum';
+  font-weight: 500;
+}
+.bar-list .bl-bar {
+  height: 4px;
+  background: var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.bar-list .bl-fill {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  background: var(--teal-mid);
+  transition: width 0.8s ease;
+}
+
+/* Footer */
+.footer {
+  background: var(--teal-deep);
+  color: var(--teal-pale);
+  padding: 50px 60px;
+  margin-top: 100px;
+  text-align: center;
+}
+.footer p {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.footer .footer-italic {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: white;
+  margin-bottom: 14px;
+}
+
+/* Pill */
+.pill {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(75,163,168,0.12);
+  color: var(--teal-mid);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.pill.warm { background: rgba(201,127,74,0.12); color: var(--accent-warm); }
+.pill.rose { background: rgba(184,84,112,0.12); color: var(--accent-rose); }
+
+/* Anim */
+.fade-in { opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Comparison */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+}
+.compare > div {
+  padding: 32px;
+}
+.compare > div:first-child { border-right: 1px solid var(--line); }
+.compare h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--teal-mid);
+  margin-bottom: 4px;
+}
+.compare .sub {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-fade);
+  margin-bottom: 20px;
+}
+
+/* Conclusiones por sede */
+.conc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.2;
+  color: var(--teal-deep);
+}
+.conc-text {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.conc-text strong {
+  color: var(--teal-mid);
+  font-weight: 600;
+}
+.conc-sede-note {
+  color: var(--teal-mid);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Periodo Tabs (2026/1 vs 2026/2) */
+.periodo-tabs-wrap {
+  background: var(--teal-deep);
+  padding: 14px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.periodo-label {
+  color: var(--teal-pale);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-right: 6px;
+}
+.periodo-tabs {
+  display: inline-flex;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+.periodo-tab {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.65);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.periodo-tab:hover { color: white; }
+.periodo-tab.active {
+  background: var(--teal-pale);
+  color: var(--teal-deep);
+}
+@media (max-width: 700px) {
+  .periodo-tabs-wrap { padding: 12px 20px; flex-wrap: wrap; }
+}
+
+/* Visibilidad condicional por periodo */
+.p1-only, .p2-only { }
+body.periodo-P2 .p1-only { display: none !important; }
+body.periodo-P1 .p2-only { display: none !important; }
+
+/* Sede Tabs */
+.sede-tabs-wrap {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.sede-tabs {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.sede-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 22px 24px 20px;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.25s;
+  position: relative;
+  border-right: 1px solid var(--line);
+}
+.sede-tab:last-child { border-right: none; }
+.sede-tab:hover {
+  background: rgba(75,163,168,0.05);
+}
+.sede-tab.active {
+  background: white;
+  border-bottom-color: var(--teal-mid);
+}
+.sede-tab-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--teal-deep);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.sede-tab.active .sede-tab-num { color: var(--teal-mid); }
+.sede-tab-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 6px;
+  letter-spacing: 0.01em;
+}
+.sede-tab-sub {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-fade);
+  font-weight: 500;
+  margin-top: 2px;
+}
+.sede-tab.active .sede-tab-label { color: var(--teal-deep); }
+
+/* Banner contextual de sede */
+.sede-context {
+  background: var(--teal-deep);
+  color: white;
+  padding: 14px 60px;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  display: none;
+}
+.sede-context.show { display: block; }
+.sede-context strong {
+  color: var(--teal-pale);
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .sede-tabs { grid-template-columns: 1fr; }
+  .sede-tab { border-right: none; border-bottom: 1px solid var(--line); padding: 14px 20px; }
+  .sede-tab-num { font-size: 24px; }
+  .sede-context { padding: 12px 24px; font-size: 11px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <span class="logo-mark">UAI</span>
+    <span>Universidad Adolfo Ibáñez</span>
+  </div>
+  <div class="meta">Caracterización Cohorte 2026</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Caracterización <em>Estudiantil</em><br>Cohorte 2026</h1>
+  <p class="subtitle" id="hero-subtitle">Análisis consolidado del perfil sociodemográfico, académico y formativo de los estudiantes ingresados a la Universidad Adolfo Ibáñez. Una mirada profunda a quiénes son, qué esperan y qué necesitan. El <strong style="color:var(--teal-pale)">79,3%</strong> de los estudiantes matriculados en 2026 respondió el cuestionario (n = 1.927).</p>
+</section>
+
+<!-- SELECTOR DE PERÍODO -->
+<div class="periodo-tabs-wrap">
+  <span class="periodo-label">Período de ingreso</span>
+  <div class="periodo-tabs" role="tablist">
+    <button class="periodo-tab active" data-periodo="P1" role="tab" aria-selected="true">2026 / 1</button>
+    <button class="periodo-tab" data-periodo="P2" role="tab" aria-selected="false">2026 / 2</button>
+  </div>
+</div>
+
+<!-- TABS DE SEDE -->
+<div class="sede-tabs-wrap">
+  <div class="sede-tabs" role="tablist">
+    <button class="sede-tab active" data-sede="UAI" role="tab" aria-selected="true">
+      <span class="sede-tab-num" id="tab-num-uai">1.927</span>
+      <span class="sede-tab-label">Panorama General</span>
+      <span class="sede-tab-sub" id="tab-sub-uai">UAI · Total cohorte</span>
+    </button>
+    <button class="sede-tab" data-sede="STGO" role="tab" aria-selected="false">
+      <span class="sede-tab-num" id="tab-num-stgo">1.340</span>
+      <span class="sede-tab-label">Santiago — Peñalolén</span>
+      <span class="sede-tab-sub" id="tab-sub-stgo">69,5% del total</span>
+    </button>
+    <button class="sede-tab" data-sede="VINA" role="tab" aria-selected="false">
+      <span class="sede-tab-num" id="tab-num-vina">587</span>
+      <span class="sede-tab-label">Viña del Mar</span>
+      <span class="sede-tab-sub" id="tab-sub-vina">30,5% del total</span>
+    </button>
+  </div>
+</div>
+
+<!-- BANNER CONTEXTUAL -->
+<div class="sede-context" id="sede-context">
+  Visualizando: <strong id="sede-context-name">Sede Santiago — Peñalolén</strong>  ·  Los datos en esta vista corresponden únicamente a esta sede
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#perfil" class="active">Perfil General</a>
+  <a href="#origen">Origen & Contexto</a>
+  <a href="#academico">Preparación Académica</a>
+  <a href="#bienestar">Bienestar & Salud</a>
+  <a href="#ia">Tecnología & IA</a>
+  <a href="#expectativas">Expectativas</a>
+  <a href="#habilidades">Hábitos & Auto-percepción</a>
+  <a href="#conclusiones">Conclusiones</a>
+</nav>
+
+<!-- SECCIÓN 1: PERFIL -->
+<section class="section" id="perfil">
+  <div class="section-tag">01 · Panorama General</div>
+  <h2 class="section-title">Quiénes son los <em>estudiantes</em> de la cohorte 2026</h2>
+  <p class="section-desc p1-only">El primer año reúne a 1.927 estudiantes distribuidos en dos sedes y 15 programas de pregrado.</p>
+  <p class="section-desc p2-only">El ingreso de segundo semestre reúne a 73 estudiantes distribuidos en dos sedes, con trayectorias más diversas: desde egreso reciente de 4° medio hasta reingresos y transferencias desde otras universidades.</p>
+
+  <div class="grid grid-4" style="margin-bottom: 24px;">
+    <div class="card">
+      <div class="card-label">Sede Santiago</div>
+      <div class="card-num"><span data-dyn="stgo-total">1.340</span></div>
+      <div class="card-sub"><strong><span data-dyn="stgo-pct">69,5%</span></strong> del total · Peñalolén</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Sede Viña del Mar</div>
+      <div class="card-num"><span data-dyn="vina-total">587</span></div>
+      <div class="card-sub"><strong><span data-dyn="vina-pct">30,5%</span></strong> del total</div>
+    </div>
+    <div class="card p1-only">
+      <div class="card-label">Estudiantes Hombres</div>
+      <div class="card-num"><span data-dyn="sexo-m">1.086</span></div>
+      <div class="card-sub"><strong><span data-dyn="sexo-m-pct">56,4%</span></strong> de la cohorte</div>
+    </div>
+    <div class="card p1-only">
+      <div class="card-label">Estudiantes Mujeres</div>
+      <div class="card-num"><span data-dyn="sexo-f">841</span></div>
+      <div class="card-sub"><strong><span data-dyn="sexo-f-pct">43,6%</span></strong> de la cohorte</div>
+    </div>
+    <div class="card p2-only">
+      <div class="card-label">Diagnóstico de salud mental</div>
+      <div class="card-num"><span data-dyn="sm-pct">24,7%</span></div>
+      <div class="card-sub">De esta vista</div>
+    </div>
+    <div class="card p2-only">
+      <div class="card-label">Trayectoria universitaria previa</div>
+      <div class="card-num"><span data-dyn="trayectoria-pct">34,2%</span></div>
+      <div class="card-sub">Congeló estudios o venía de otra universidad</div>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Distribución por programa</h3>
+      <div class="h3-sub">TODOS LOS PROGRAMAS · VISTA ACTUAL</div>
+      <div class="chart-wrap tallest"><canvas id="ch-programas"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Programas por sede</h3>
+      <div class="h3-sub">DISTRIBUCIÓN COMPARATIVA</div>
+      <div class="chart-wrap taller"><canvas id="ch-prog-sede"></canvas></div>
+    </div>
+  </div>
+
+  <div class="insight p1-only">
+    <div class="insight-tag">Hallazgo clave</div>
+    <p><strong>Las carreras de Ingeniería concentran el grupo más grande</strong>, con Ingeniería Civil – Plan Común (470 estudiantes) e Ingeniería Comercial – Plan Común (393) como los dos programas más numerosos, representando juntos el 44,8% de toda la cohorte.</p>
+  </div>
+
+  <div class="insight p2-only">
+    <div class="insight-tag">Hallazgo clave</div>
+    <p><strong>Ingeniería Comercial concentra casi la mitad del ingreso de segundo semestre</strong> (34 de 73 estudiantes, 46,6%), seguida por Ingeniería Civil – Plan Común (17). Es una concentración de programas mucho más alta que en el ingreso de marzo.</p>
+  </div>
+
+  <div class="card-chart p2-only" style="margin-top: 24px;">
+    <h3>Situación educativa durante el último año</h3>
+    <div class="h3-sub">TRAYECTORIA PREVIA AL INGRESO · VISTA ACTUAL</div>
+    <div class="chart-wrap"><canvas id="ch-situ-edu"></canvas></div>
+  </div>
+</section>
+
+<!-- SECCIÓN 2: ORIGEN & CONTEXTO -->
+<section class="section" id="origen">
+  <div class="section-tag">02 · Origen Socioeconómico</div>
+  <h2 class="section-title">El <em>contexto</em> de origen</h2>
+  <p class="section-desc">La cohorte 2026 proviene mayoritariamente de la Región Metropolitana, con una fuerte presencia de establecimientos particulares.</p>
+
+  <div class="card-chart">
+    <h3>Tipo de establecimiento educativo</h3>
+    <div class="h3-sub">ENSEÑANZA MEDIA</div>
+    <div class="chart-wrap tall"><canvas id="ch-establecimiento"></canvas></div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top: 24px;">
+    <div class="card-chart">
+      <h3>Financiamiento de la carrera</h3>
+      <div class="h3-sub">FUENTE PRINCIPAL</div>
+      <div class="chart-wrap"><canvas id="ch-financiamiento"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Ingreso per cápita del grupo familiar</h3>
+      <div class="h3-sub">DISTRIBUCIÓN</div>
+      <div class="chart-wrap"><canvas id="ch-ingreso"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top: 24px;">
+    <div class="card-chart">
+      <h3>Educación de la madre</h3>
+      <div class="h3-sub">MÁXIMO NIVEL ALCANZADO</div>
+      <div class="chart-wrap tall"><canvas id="ch-edu-madre"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Educación del padre</h3>
+      <div class="h3-sub">MÁXIMO NIVEL ALCANZADO</div>
+      <div class="chart-wrap tall"><canvas id="ch-edu-padre"></canvas></div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <div class="highlight-tag">Lectura cruzada · Capital cultural familiar</div>
+    <h3>El 75% de los padres y el 75% de las madres tienen <em>educación universitaria o superior</em></h3>
+    <p>La cohorte llega con un capital cultural familiar alto. El 34% de los padres y el 24% de las madres alcanzaron estudios de postgrado. Esto influye en las expectativas formativas y en cómo los estudiantes se proyectan profesionalmente.</p>
+  </div>
+
+  <div class="grid grid-2" style="margin-top: 32px;">
+    <div class="card-chart">
+      <h3>Con quién vivirá durante el primer año</h3>
+      <div class="h3-sub">SITUACIÓN HABITACIONAL</div>
+      <div class="chart-wrap"><canvas id="ch-vive"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Cómo llegará a la universidad</h3>
+      <div class="h3-sub">MEDIO DE TRANSPORTE</div>
+      <div class="chart-wrap"><canvas id="ch-llegada"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card-chart" style="margin-top: 24px;">
+    <h3>Tiempo de viaje hasta la universidad</h3>
+    <div class="h3-sub">DURACIÓN ESTIMADA DEL TRAYECTO</div>
+    <div class="chart-wrap"><canvas id="ch-demora"></canvas></div>
+  </div>
+</section>
+
+<!-- SECCIÓN 3: PREPARACIÓN ACADÉMICA -->
+<section class="section" id="academico">
+  <div class="section-tag">03 · Preparación Académica</div>
+  <h2 class="section-title">Llegada a la <em>vida universitaria</em></h2>
+  <p class="section-desc">La gran mayoría se siente preparada para enfrentar la universidad, pero hay un grupo relevante que reconoce dudas. El paso por preuniversitario es la norma, y la elección de carrera está fuertemente marcada por la vocación y las oportunidades laborales.</p>
+
+  <div class="grid grid-3" style="margin-bottom: 24px;">
+    <div class="card">
+      <div class="card-label">Auto-percepción promedio</div>
+      <div class="card-num"><span data-dyn="prep-prom">5,7</span><span style="font-size:24px;color:var(--ink-fade)">/7</span></div>
+      <div class="card-sub">Nivel percibido de preparación académica</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Se sienten muy preparados</div>
+      <div class="card-num"><span data-dyn="prep-alto">61,8%</span></div>
+      <div class="card-sub">Marcaron <strong>6 ó 7</strong> en preparación</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Reconocen dudas</div>
+      <div class="card-num"><span data-dyn="prep-bajo">2,1%</span></div>
+      <div class="card-sub">Marcaron <strong>3 o menos</strong> · Grupo prioritario para acompañamiento</div>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>¿Qué tan preparado se siente?</h3>
+      <div class="h3-sub">ESCALA 1 (NADA) - 7 (MUY PREPARADO)</div>
+      <div class="chart-wrap tall"><canvas id="ch-prep-academica"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Cómo se preparó para la PAES</h3>
+      <div class="h3-sub">RUTA PREPARATORIA</div>
+      <div class="chart-wrap tall"><canvas id="ch-prep-paes"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card-chart" style="margin-top: 24px;">
+    <h3>Factor más importante al elegir la carrera</h3>
+    <div class="h3-sub">MOTIVACIÓN PRINCIPAL DECLARADA</div>
+    <div class="chart-wrap tall"><canvas id="ch-factor-carrera"></canvas></div>
+  </div>
+
+  <div class="insight">
+    <div class="insight-tag">Lectura</div>
+    <p><strong>La vocación lidera ampliamente</strong> como motor de elección (38%), seguida por las <strong>oportunidades laborales</strong> (27%). Estos dos factores juntos suman casi dos tercios de la cohorte: hablamos de estudiantes que llegan con motivación intrínseca y proyección profesional clara.</p>
+  </div>
+</section>
+
+<!-- SECCIÓN 4: BIENESTAR & SALUD -->
+<section class="section" id="bienestar">
+  <div class="section-tag">04 · Bienestar & Salud Mental</div>
+  <h2 class="section-title">El estado del <em>bienestar</em> al ingresar</h2>
+  <p class="section-desc"> </p>
+
+  <div class="grid grid-3 p1-only" style="margin-bottom: 32px;">
+    <div class="card">
+      <div class="card-label">Con diagnóstico de Salud Mental</div>
+      <div class="card-num"><span data-dyn="sm-pct">12,4%</span></div>
+      <div class="card-sub"><strong><span data-dyn="sm-n">238</span> estudiantes</strong> declaran diagnóstico o tratamiento activo</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Mujeres con diagnóstico</div>
+      <div class="card-num"><span data-dyn="sm-f">19,4%</span></div>
+      <div class="card-sub">Casi <strong>3x más</strong> que en hombres</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Hombres con diagnóstico</div>
+      <div class="card-num"><span data-dyn="sm-m">6,9%</span></div>
+      <div class="card-sub">Posible subdeclaración por estigma</div>
+    </div>
+  </div>
+
+  <div class="compare">
+    <div>
+      <div class="sub">Sede Santiago</div>
+      <h4><span data-dyn="sm-stgo-pct">11,9%</span> con diagnóstico</h4>
+      <p style="font-size:13px;color:var(--ink-soft);margin-top:8px"><span data-dyn="sm-stgo-n">160</span> de <span data-dyn="stgo-total-2">1.340</span> estudiantes</p>
+    </div>
+    <div>
+      <div class="sub">Sede Viña del Mar</div>
+      <h4><span data-dyn="sm-vina-pct">13,3%</span> con diagnóstico</h4>
+      <p style="font-size:13px;color:var(--ink-soft);margin-top:8px"><span data-dyn="sm-vina-n">78</span> de <span data-dyn="vina-total-2">587</span> estudiantes</p>
+    </div>
+  </div>
+
+  <div class="grid grid-3 p2-only" style="margin-bottom: 32px; margin-top: 32px;">
+    <div class="card">
+      <div class="card-label">Con diagnóstico de Salud Mental</div>
+      <div class="card-num"><span data-dyn="sm-pct">24,7%</span></div>
+      <div class="card-sub">De esta vista · casi el doble que en 2026/1 (12,4%)</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Participó en Programa de Integración Escolar</div>
+      <div class="card-num"><span data-dyn="pie-pct">23,3%</span></div>
+      <div class="card-sub">Tuvo PIE o equipo multidisciplinario en su trayectoria escolar</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Deportista seleccionado/a nacional</div>
+      <div class="card-num"><span data-dyn="deportista-pct">6,8%</span></div>
+      <div class="card-sub">Cuenta con selección nacional (con o sin certificado)</div>
+    </div>
+  </div>
+
+  <div class="insight p2-only">
+    <div class="insight-tag">Foco</div>
+    <p>La proporción de estudiantes con diagnóstico de salud mental casi duplica la observada en el ingreso de marzo. En esta cohorte la diferencia por sede es notable: <strong><span data-dyn="sm-stgo-pct">21,2%</span></strong> en Santiago frente a <strong><span data-dyn="sm-vina-pct">33,3%</span></strong> en Viña del Mar. Sugiere que este grupo de ingreso llega con necesidades de acompañamiento más intensivas y debería recibir seguimiento personalizado desde el primer contacto.</p>
+  </div>
+
+  <div class="grid grid-2" style="margin-top: 32px;">
+    <div class="card-chart">
+      <h3>Diagnóstico de salud mental</h3>
+      <div class="h3-sub">DECLARACIÓN AL INGRESO</div>
+      <div class="chart-wrap"><canvas id="ch-salud-mental"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Situación de discapacidad declarada</h3>
+      <div class="h3-sub">CASOS DECLARADOS · EXCLUYE "SIN DISCAPACIDAD" Y "PREFIERE NO INFORMAR"</div>
+      <div class="chart-wrap"><canvas id="ch-discapacidad"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card-chart" style="margin-top: 24px;">
+    <h3>Principales preocupaciones al ingresar</h3>
+    <div class="h3-sub">% QUE LA INCLUYE EN SU TOP 3 MÁS PREOCUPANTE</div>
+    <div class="chart-wrap tall"><canvas id="ch-preocupaciones"></canvas></div>
+  </div>
+
+  <div class="insight p1-only">
+    <div class="insight-tag">Foco</div>
+    <p>Las dos preocupaciones más mencionadas en el top 3 son <strong>"sociabilizar y hacer amigos"</strong> (67,0%) y <strong>"mantener hábitos de vida saludables"</strong> (66,9%). La <strong>salud mental académica</strong> ocupa el tercer lugar (59,5%), un dato consistente con el 12,4% que ya ingresa con un diagnóstico — sugiere que <strong>la oferta de bienestar debería ser proactiva, no reactiva</strong>.</p>
+  </div>
+
+  <div class="insight p2-only">
+    <div class="insight-tag">Foco</div>
+    <p>La preocupación dominante es <strong>"sociabilizar y hacer amigos"</strong> (72,6%), más marcada que en marzo (67,0%) — comprensible en un grupo que se integra a cursos ya formados. <strong>"Mantener hábitos saludables"</strong> (69,9%) y <strong>"aprender los contenidos disciplinares"</strong> (68,5%) completan el podio, esta última muy por sobre el 51,3% de 2026/1, reflejando la ansiedad de incorporarse a mitad de año.</p>
+  </div>
+
+  <div class="card-chart" style="margin-top: 32px;">
+    <h3>Acompañamiento más útil para el primer año</h3>
+    <div class="h3-sub">SOLICITADO POR LOS ESTUDIANTES</div>
+    <div class="chart-wrap tall"><canvas id="ch-acompanamiento"></canvas></div>
+  </div>
+</section>
+
+<!-- SECCIÓN 5: TECNOLOGÍA & IA -->
+<section class="section" id="ia">
+  <div class="section-tag">05 · Tecnología & Inteligencia Artificial</div>
+  <h2 class="section-title">La generación <em>nativa</em> de la IA</h2>
+  <p class="section-desc">Los estudiantes llegan con uso instalado de herramientas de Inteligencia Artificial. ChatGPT domina sin contrapeso, pero el nivel de sofisticación al usarla todavía es limitado: la mayoría escribe prompts poco detallados.</p>
+
+  <div class="grid grid-4" style="margin-bottom: 32px;">
+    <div class="card">
+      <div class="card-label">Usan IA con frecuencia</div>
+      <div class="card-num"><span data-dyn="ia-frec">29,2%</span></div>
+      <div class="card-sub"><span data-dyn="ia-frec-n">563</span> estudiantes</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Usan ocasionalmente</div>
+      <div class="card-num"><span data-dyn="ia-ocas">60,8%</span></div>
+      <div class="card-sub"><span data-dyn="ia-ocas-n">1.172</span> estudiantes</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Nunca han usado IA</div>
+      <div class="card-num"><span data-dyn="ia-nunca">2,4%</span></div>
+      <div class="card-sub">Solo <span data-dyn="ia-nunca-n">46</span> estudiantes</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Usan ChatGPT</div>
+      <div class="card-num"><span data-dyn="chatgpt-pct">81,9%</span></div>
+      <div class="card-sub">Herramienta dominante</div>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Frecuencia de uso de IA</h3>
+      <div class="h3-sub">PREVIO AL INGRESO UNIVERSITARIO</div>
+      <div class="chart-wrap"><canvas id="ch-ia-uso"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Herramienta de IA más utilizada</h3>
+      <div class="h3-sub">ELECCIÓN PREDOMINANTE</div>
+      <div class="chart-wrap"><canvas id="ch-ia-herramienta"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top: 24px;">
+    <div class="card-chart">
+      <h3>Fines del uso de IA</h3>
+      <div class="h3-sub">PROPÓSITO PRINCIPAL</div>
+      <div class="chart-wrap tall"><canvas id="ch-ia-fines"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Nivel de detalle del prompt</h3>
+      <div class="h3-sub">SOFISTICACIÓN AL FORMULAR PETICIONES</div>
+      <div class="chart-wrap tall"><canvas id="ch-ia-prompt"></canvas></div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <div class="highlight-tag">Oportunidad formativa</div>
+    <h3>Casi todos usan IA, pero la <em>calidad del uso</em> es heterogénea</h3>
+    <p>Solo una minoría declara escribir prompts altamente detallados. La mayoría los formula de forma poco estructurada, lo que abre una oportunidad clara: una <em>alfabetización en IA</em> al inicio del pregrado podría tener alto impacto, no para enseñar la herramienta —ya la conocen— sino para enseñar a usarla bien.</p>
+  </div>
+
+  <div class="card-chart p2-only" style="margin-top: 24px;">
+    <h3>Conocimiento de plataformas virtuales académicas</h3>
+    <div class="h3-sub">EXPERIENCIA PREVIA CON HERRAMIENTAS DIGITALES DE ESTUDIO</div>
+    <div class="chart-wrap"><canvas id="ch-plataformas"></canvas></div>
+  </div>
+</section>
+
+<!-- SECCIÓN 6: EXPECTATIVAS -->
+<section class="section" id="expectativas">
+  <div class="section-tag">06 · Expectativas & Visión Universitaria</div>
+  <h2 class="section-title">Qué <em>esperan</em> de la universidad</h2>
+  <p class="section-desc">La cohorte llega con expectativas claramente orientadas al desarrollo profesional. Valoran la formación de excelencia, la empleabilidad y las oportunidades internacionales. La identificación con valores como liderazgo, emprendimiento e innovación es marcada.</p>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Experiencia ideal en la universidad</h3>
+      <div class="h3-sub">CÓMO LA IMAGINAN</div>
+      <div class="chart-wrap tall"><canvas id="ch-experiencia"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Qué valoran al ingresar</h3>
+      <div class="h3-sub">FACTOR MÁS IMPORTANTE</div>
+      <div class="chart-wrap tall"><canvas id="ch-valoras"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top: 24px;">
+    <div class="card-chart">
+      <h3>Lema universitario que más representa</h3>
+      <div class="h3-sub">IDENTIFICACIÓN CON VISIÓN INSTITUCIONAL</div>
+      <div class="chart-wrap tall"><canvas id="ch-lema"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Qué hace prestigiosa a una universidad</h3>
+      <div class="h3-sub">PERCEPCIÓN ESTUDIANTIL</div>
+      <div class="chart-wrap tall"><canvas id="ch-prestigio"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card-chart" style="margin-top: 24px;">
+    <h3>Expectativas concretas hacia la UAI</h3>
+    <div class="h3-sub">QUÉ ESPERAN MEJORAR O RECIBIR</div>
+    <div class="chart-wrap tall"><canvas id="ch-expectativas"></canvas></div>
+  </div>
+
+  <div class="grid grid-3" style="margin-top: 32px;">
+    <div class="card">
+      <div class="card-label">Quieren intercambio internacional</div>
+      <div class="card-num"><span data-dyn="intl-pct">92,4%</span></div>
+      <div class="card-sub"><span data-dyn="intl-n">1.781</span> de <span data-dyn="total-cohorte">1.927</span> manifiestan interés explícito en internacionalización</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Canal preferido</div>
+      <div class="card-num small">Instagram</div>
+      <div class="card-sub"><strong><span data-dyn="instagram-pct">60,4%</span></strong> lo prefiere por sobre el correo (<span data-dyn="correo-pct">32,7%</span>)</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Visión de aprendizaje</div>
+      <div class="card-num small"><span data-dyn="aprende-mix">84,2%</span></div>
+      <div class="card-sub">Cree que aprenderá <strong>combinando</strong> docencia, estudio personal y compañeros</div>
+    </div>
+  </div>
+
+  <div class="card-chart p1-only" style="margin-top: 24px;">
+    <h3>Interés por internacionalización · TOP programas</h3>
+    <div class="h3-sub">% QUE DECLARA INTERÉS</div>
+    <div class="chart-wrap tall"><canvas id="ch-intl"></canvas></div>
+  </div>
+
+  <div class="card-chart p2-only" style="margin-top: 24px;">
+    <h3>Experiencias internacionales durante la enseñanza media</h3>
+    <div class="h3-sub">TRAYECTORIA PREVIA AL INGRESO</div>
+    <div class="chart-wrap tall"><canvas id="ch-intl-media"></canvas></div>
+  </div>
+</section>
+
+<!-- SECCIÓN 7: HÁBITOS -->
+<section class="section" id="habilidades">
+  <div class="section-tag">07 · Hábitos & Auto-percepción</div>
+  <h2 class="section-title">Habilidades de <em>estudio</em> y autopercepción</h2>
+  <p class="section-desc">La cohorte declara hábitos de organización mayoritariamente positivos, aunque hay un margen significativo en torno al uso de métodos formales y a la gestión del descanso. La autopercepción de competencias personales es alta.</p>
+
+  <div class="grid grid-2">
+    <div class="card-chart">
+      <h3>Hábitos de organización del estudio</h3>
+      <div class="h3-sub">% QUE LO HACE SIEMPRE O CASI SIEMPRE</div>
+      <div class="chart-wrap tall"><canvas id="ch-habitos"></canvas></div>
+    </div>
+    <div class="card-chart">
+      <h3>Auto-percepción de competencias</h3>
+      <div class="h3-sub">% DE ACUERDO O TOTALMENTE DE ACUERDO</div>
+      <div class="chart-wrap tall"><canvas id="ch-auto"></canvas></div>
+    </div>
+  </div>
+
+  <div class="insight p1-only">
+    <div class="insight-tag">Lectura cruzada</div>
+    <p>Existe una <strong>brecha interesante</strong> entre lo declarado conceptualmente ("la organización influye en mis notas": 94,4%) y la práctica concreta ("uso un método formal de organización": 67,2%). El paso de la intención a la acción es donde la universidad puede aportar más valor con orientación práctica.</p>
+  </div>
+
+  <div class="insight p2-only">
+    <div class="insight-tag">Lectura cruzada</div>
+    <p>La brecha entre lo declarado conceptualmente ("la organización influye en mis notas": 98,6%) y la práctica concreta ("uso un método formal de organización": 76,7%) es menor que en el ingreso de marzo, aunque sigue presente. Es un grupo que llega con una autopercepción de preparación académica más alta (5,97/7 vs. 5,73/7 en 2026/1) y sin casos de autoevaluación baja.</p>
+  </div>
+</section>
+
+<!-- SECCIÓN 8: CONCLUSIONES (3 versiones, una por sede) -->
+<section class="section" id="conclusiones">
+  <div class="section-tag">08 · Conclusiones</div>
+  <h2 class="section-title">Lecturas <em>estratégicas</em></h2>
+  <p class="section-desc">Síntesis de los hallazgos más relevantes derivados del análisis. <span class="conc-sede-note" id="conc-sede-note">Vista actual: panorama general de la cohorte 2026.</span></p>
+
+  <!-- ===== UAI (Panorama general) ===== -->
+  <div class="conc-block" data-periodo="P1" data-sede="UAI">
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-icon">01</div>
+        <div class="card-label">Acompañamiento prioritario</div>
+        <h3 class="conc-title">Foco en lo disciplinar y los hábitos de estudio</h3>
+        <p class="conc-text">El <strong>50,2%</strong> pide acompañamiento disciplinar (repasos de contenidos) y un <strong>27,6%</strong> adicional pide orientación en hábitos de estudio. Suman <strong>77,8%</strong>, la demanda más concreta de la cohorte y un eje natural para el plan de tutorías del primer año.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">02</div>
+        <div class="card-label">Bienestar al ingreso</div>
+        <h3 class="conc-title">Salud mental con perspectiva de género</h3>
+        <p class="conc-text">El <strong>12,4%</strong> de la cohorte ya ingresa con un diagnóstico o tratamiento activo. La proporción es <strong>19,4%</strong> en mujeres frente a <strong>6,9%</strong> en hombres, un dato que conviene considerar al diseñar la detección y el acompañamiento.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">03</div>
+        <div class="card-label">Alfabetización en IA</div>
+        <h3 class="conc-title">Enseñar a usar bien lo que ya usan</h3>
+        <p class="conc-text">El <strong>97,6%</strong> ha usado IA al menos una vez y <strong>81,9%</strong> usa ChatGPT como herramienta principal. Sin embargo, solo el <strong>27,1%</strong> declara usar prompts muy detallados. Una formación temprana en uso crítico tiene alto retorno académico.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">04</div>
+        <div class="card-label">Identidad institucional</div>
+        <h3 class="conc-title">El relato de "líderes profesionales" resuena</h3>
+        <p class="conc-text">El <strong>48,1%</strong> se identifica con "Formando los líderes profesionales del mañana". La narrativa institucional sintoniza con las expectativas declaradas: profesionalización, innovación y empleabilidad.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">05</div>
+        <div class="card-label">Comunicación digital</div>
+        <h3 class="conc-title">Instagram como canal principal</h3>
+        <p class="conc-text">El <strong>60,4%</strong> prefiere Instagram para informarse de actividades universitarias. El correo institucional cubre solo a <strong>32,7%</strong> como canal preferido. La estrategia de comunicación debería ser multi-canal con foco en redes.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">06</div>
+        <div class="card-label">Internacionalización masiva</div>
+        <h3 class="conc-title">9 de cada 10 quieren experiencia internacional</h3>
+        <p class="conc-text">El <strong>92,4%</strong> manifiesta interés en una experiencia internacional. El intercambio académico semestral es la opción más mencionada. Conviene comunicar las oportunidades desde el primer semestre con criterios de acceso claros.</p>
+      </div>
+    </div>
+
+    <div class="highlight" style="margin-top: 50px;">
+      <div class="highlight-tag">Reflexión final · UAI</div>
+      <h3>Una cohorte <em>homogénea en origen, heterogénea en necesidades</em> de transición</h3>
+      <p>Los datos describen una cohorte concentrada socioeconómicamente: <em>79,2%</em> proviene de colegios particulares pagados, <em>69,2%</em> declara ingresos familiares sobre $792.000 y <em>69,6%</em> recibe financiamiento familiar directo. La educación parental con formación universitaria o de postgrado supera el <em>75%</em> en madres y el <em>81%</em> en padres. En este contexto, los desafíos identificados no son de acceso, sino de transición: las preocupaciones más recurrentes en el top 3 son <em>sociabilizar/hacer amigos</em> (<em>67,0%</em>) y <em>mantener hábitos de vida saludables</em> (<em>66,9%</em>); <em>12,4%</em> ya ingresa con un diagnóstico de salud mental, con una brecha de género relevante. El uso de IA está prácticamente generalizado (<em>97,6%</em>), pero solo <em>27,1%</em> declara usar prompts muy detallados, lo que sugiere adopción amplia con bajo nivel de uso crítico. La demanda de acompañamiento se concentra en lo disciplinar (<em>50,2%</em>) y en hábitos de estudio (<em>27,6%</em>), mientras la solicitud explícita de apoyo en salud mental es de apenas <em>4,0%</em>, una distancia importante respecto del <em>12,4%</em> diagnosticado. Un diseño bien calibrado debería leer ambas señales en conjunto.</p>
+    </div>
+  </div>
+
+  <!-- ===== SANTIAGO — PEÑALOLÉN ===== -->
+  <div class="conc-block" data-periodo="P1" data-sede="STGO" style="display:none">
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-icon">01</div>
+        <div class="card-label">Perfil socioeconómico</div>
+        <h3 class="conc-title">La sede más concentrada en el segmento alto</h3>
+        <p class="conc-text">El <strong>84,0%</strong> proviene de colegios particulares (vs. 68,5% en Viña) y el <strong>73,0%</strong> declara ingresos familiares sobre $792.000 (vs. 60,5% en Viña). Es un perfil más homogéneo socioeconómicamente que el de Viña del Mar.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">02</div>
+        <div class="card-label">Tiempo de traslado</div>
+        <h3 class="conc-title">El desafío de llegar a Peñalolén</h3>
+        <p class="conc-text">El <strong>26,0%</strong> demora <strong>1 hora o más</strong> en llegar a la sede (vs. solo 10,6% en Viña). Solo el <strong>17,1%</strong> llega en 30 minutos o menos. El bus de acercamiento es usado por el <strong>61,3%</strong>, una pieza clave del acceso diario.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">03</div>
+        <div class="card-label">Preparación PAES</div>
+        <h3 class="conc-title">Preuniversitario como norma</h3>
+        <p class="conc-text">El <strong>78,6%</strong> se preparó vía preuniversitario (dentro o fuera del colegio), una proporción 15 puntos mayor que en Viña. Solo el <strong>11,3%</strong> se preparó por su cuenta. Es una cohorte que llega con una ruta preparatoria muy institucionalizada.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">04</div>
+        <div class="card-label">Bienestar al ingreso</div>
+        <h3 class="conc-title">Salud mental al ingreso</h3>
+        <p class="conc-text">El <strong>11,9%</strong> ya ingresa con un diagnóstico o tratamiento activo. La brecha de género es marcada: <strong>18,8%</strong> en mujeres frente a <strong>7,2%</strong> en hombres. Las preocupaciones top 3 son sociabilizar (67,6%), hábitos saludables (67,6%) y salud mental académica (59,2%).</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">05</div>
+        <div class="card-label">Uso de IA</div>
+        <h3 class="conc-title">ChatGPT prácticamente universal</h3>
+        <p class="conc-text">El <strong>98,2%</strong> ha usado IA al menos una vez y el <strong>83,1%</strong> usa ChatGPT como herramienta principal. La proporción de uso frecuente (<strong>31,6%</strong>) es notablemente mayor que en Viña (23,7%). Solo el <strong>27,4%</strong> declara usar prompts muy detallados.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">06</div>
+        <div class="card-label">Demanda de acompañamiento</div>
+        <h3 class="conc-title">Foco en lo disciplinar</h3>
+        <p class="conc-text">El <strong>50,0%</strong> pide acompañamiento disciplinar (repasos de contenidos) y un <strong>27,5%</strong> adicional pide orientación en hábitos de estudio. La solicitud explícita de apoyo en salud mental es de apenas <strong>3,7%</strong>, por debajo de la proporción diagnosticada.</p>
+      </div>
+    </div>
+
+    <div class="highlight" style="margin-top: 50px;">
+      <div class="highlight-tag">Reflexión final · Santiago — Peñalolén</div>
+      <h3>El perfil más <em>tradicional</em> de la UAI</h3>
+      <p>Santiago concentra <em>69,5%</em> de la cohorte (1.340 de 1.927). Es la sede más homogénea socioeconómicamente: <em>84,0%</em> de colegios particulares y <em>73,0%</em> con ingresos familiares sobre $792.000, financiados mayoritariamente por la familia (<em>71,6%</em>). La ruta preparatoria es muy institucionalizada: <em>78,6%</em> pasó por preuniversitario. El desafío logístico es real: <em>26,0%</em> demora una hora o más en llegar y el bus de acercamiento mueve al <em>61,3%</em>. El uso de IA es prácticamente universal (<em>98,2%</em>) y más intenso que en Viña (<em>31,6%</em> de uso frecuente vs. 23,7%). El <em>11,9%</em> ingresa con diagnóstico de salud mental con marcada brecha de género (<em>18,8%</em> en mujeres vs. <em>7,2%</em> en hombres). La demanda de acompañamiento se concentra en lo disciplinar (<em>50,0%</em>) y en hábitos de estudio (<em>27,5%</em>); la solicitud explícita de salud mental queda muy por debajo de la prevalencia declarada.</p>
+    </div>
+  </div>
+
+  <!-- ===== VIÑA DEL MAR ===== -->
+  <div class="conc-block" data-periodo="P1" data-sede="VINA" style="display:none">
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-icon">01</div>
+        <div class="card-label">Perfil socioeconómico</div>
+        <h3 class="conc-title">Mayor heterogeneidad que Santiago</h3>
+        <p class="conc-text">El <strong>68,5%</strong> proviene de colegios particulares y el <strong>60,5%</strong> declara ingresos familiares sobre $792.000. Ambas cifras son aproximadamente 10-15 puntos menores que en Santiago. Hay más diversidad de orígenes socioeconómicos en Viña.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">02</div>
+        <div class="card-label">Accesibilidad</div>
+        <h3 class="conc-title">Llegada más rápida a la sede</h3>
+        <p class="conc-text">El <strong>45,3%</strong> llega a la sede en 30 minutos o menos (vs. 17,1% en Santiago) y solo <strong>10,6%</strong> demora una hora o más. El bus de acercamiento es la opción del <strong>63,4%</strong>. La sede tiene una accesibilidad cotidiana notablemente mejor que Peñalolén.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">03</div>
+        <div class="card-label">Preparación PAES</div>
+        <h3 class="conc-title">Más estudiantes autodidactas</h3>
+        <p class="conc-text">El <strong>63,4%</strong> se preparó vía preuniversitario, pero el <strong>22,5%</strong> declara haberse preparado por su cuenta (el doble que en Santiago). Es una cohorte con ruta preparatoria más diversa y mayor proporción de preparación autónoma.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">04</div>
+        <div class="card-label">Bienestar al ingreso</div>
+        <h3 class="conc-title">La prevalencia de diagnóstico más alta</h3>
+        <p class="conc-text">El <strong>13,3%</strong> ingresa con un diagnóstico de salud mental, ligeramente por sobre Santiago. La brecha de género es marcada: <strong>20,5%</strong> en mujeres frente a <strong>6,1%</strong> en hombres. La sede también tiene la mayor proporción que demanda explícitamente apoyo en salud mental (4,6%).</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">05</div>
+        <div class="card-label">Uso de IA</div>
+        <h3 class="conc-title">Uso amplio pero menos intensivo</h3>
+        <p class="conc-text">El <strong>96,3%</strong> ha usado IA al menos una vez, ligeramente menor que Santiago. Pero solo el <strong>23,7%</strong> declara uso frecuente (vs. 31,6% en Santiago). ChatGPT domina con <strong>79,2%</strong> de preferencia. Hay más espacio para alfabetización en IA en esta sede.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">06</div>
+        <div class="card-label">Identidad institucional</div>
+        <h3 class="conc-title">Mayor identificación con el lema institucional</h3>
+        <p class="conc-text">El <strong>51,4%</strong> se identifica con "Formando los líderes profesionales del mañana" (vs. 46,6% en Santiago). Instagram es el canal preferido del <strong>63,5%</strong>. La narrativa profesional resuena con especial fuerza en esta sede.</p>
+      </div>
+    </div>
+
+    <div class="highlight" style="margin-top: 50px;">
+      <div class="highlight-tag">Reflexión final · Viña del Mar</div>
+      <h3>Una sede con <em>mayor diversidad</em> y menor barrera de acceso cotidiano</h3>
+      <p>Viña concentra el <em>30,5%</em> de la cohorte (587 de 1.927). Es la sede con mayor heterogeneidad socioeconómica: <em>68,5%</em> de colegios particulares (vs. 84,0% en Santiago) y <em>60,5%</em> con ingresos altos (vs. 73,0%). La accesibilidad cotidiana es notablemente mejor: <em>45,3%</em> llega en menos de 30 minutos. La preparación para PAES es más diversa, con <em>22,5%</em> que se preparó por su cuenta. La prevalencia de diagnóstico de salud mental es ligeramente mayor (<em>13,3%</em>), con marcada brecha de género (<em>20,5%</em> en mujeres frente a <em>6,1%</em> en hombres), y también es la sede con mayor solicitud explícita de apoyo en salud mental (<em>4,6%</em>). El uso de IA es amplio (<em>96,3%</em>) pero menos intensivo: solo <em>23,7%</em> usa IA con frecuencia. La identificación con el lema institucional es la más alta de las dos sedes (<em>51,4%</em>) e Instagram concentra el <em>63,5%</em> del canal preferido para comunicación universitaria.</p>
+    </div>
+  </div>
+
+  <!-- ===== 2026/2 (con desagregación por sede: UAI, STGO, VINA) ===== -->
+  <div class="conc-block" data-periodo="P2" data-sede="UAI" style="display:none">
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-icon">01</div>
+        <div class="card-label">Perfil de ingreso</div>
+        <h3 class="conc-title">Un tercio llega con trayectoria universitaria previa</h3>
+        <p class="conc-text">El <strong>34,2%</strong> de este grupo ya estudiaba en la UAI (congeló estudios) o en otra universidad. Solo el <strong>34,2%</strong> viene directamente de 4° medio. Es un perfil de reingreso y transferencia, no un ingreso tradicional post-egreso escolar.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">02</div>
+        <div class="card-label">Bienestar al ingreso</div>
+        <h3 class="conc-title">Salud mental: casi el doble que en marzo</h3>
+        <p class="conc-text">El <strong>24,7%</strong> declara diagnóstico o tratamiento activo, frente al 12,4% del ingreso de marzo. Sumado a que <strong>23,3%</strong> tuvo Programa de Integración Escolar, es un grupo que amerita seguimiento personalizado desde el primer contacto.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">03</div>
+        <div class="card-label">Preparación académica</div>
+        <h3 class="conc-title">Mayor confianza declarada, sin autoevaluaciones bajas</h3>
+        <p class="conc-text">El promedio de preparación percibida es <strong>5,97/7</strong> (vs. 5,73/7 en marzo) y <strong>ningún estudiante</strong> se autoevalúa en el rango bajo (1-3). El <strong>72,6%</strong> se preparó vía preuniversitario.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">04</div>
+        <div class="card-label">Integración social</div>
+        <h3 class="conc-title">Sociabilizar es la preocupación dominante</h3>
+        <p class="conc-text">El <strong>72,6%</strong> pone "sociabilizar y hacer amigos" en su top 3 de preocupaciones (vs. 67,0% en marzo) — esperable al integrarse a cursos ya formados a mitad de año. "Aprender los contenidos" también es más alto (<strong>68,5%</strong> vs. 51,3%).</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">05</div>
+        <div class="card-label">Uso de IA</div>
+        <h3 class="conc-title">Menos intensivo, con más diversidad de herramientas</h3>
+        <p class="conc-text">El <strong>94,5%</strong> ha usado IA, con ChatGPT (<strong>65,8%</strong>) como líder pero con una participación de Claude (Anthropic) notablemente mayor (<strong>17,8%</strong>) que en el ingreso de marzo (0,8%).</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">06</div>
+        <div class="card-label">Demanda de acompañamiento</div>
+        <h3 class="conc-title">Empate entre lo disciplinar y los hábitos de estudio</h3>
+        <p class="conc-text">Hábitos de estudio y acompañamiento disciplinar empatan como la necesidad más solicitada (<strong>30,1%</strong> cada una), seguidas por apoyo en decisiones curriculares (<strong>20,5%</strong>), reflejo de un grupo que ya trae dudas sobre su trayectoria.</p>
+      </div>
+    </div>
+
+    <div class="highlight" style="margin-top: 50px;">
+      <div class="highlight-tag">Reflexión final · 2026/2 — Panorama General</div>
+      <h3>Un ingreso <em>estructuralmente distinto</em>, no una versión pequeña de marzo</h3>
+      <p>El ingreso de segundo semestre 2026 (<em>n = 73</em>: 52 en Santiago, 21 en Viña del Mar) no es un espejo reducido del ingreso de marzo: es un perfil cualitativamente distinto. Un tercio de la cohorte (<em>34,2%</em>) ya tiene trayectoria universitaria previa —congeló estudios o venía de otra institución— y otro tercio recién egresó de 4° medio; el resto combina situaciones diversas (preparación de PAES de invierno, trabajo, estudios en el extranjero). Esta heterogeneidad se refleja en el bienestar: la prevalencia de diagnóstico de salud mental (<em>24,7%</em>) casi duplica la de marzo, con una diferencia marcada entre sedes (<em>21,2%</em> en Santiago frente a <em>33,3%</em> en Viña). Paradójicamente, la autopercepción de preparación académica es más alta (<em>5,97/7</em>) y no hay autoevaluaciones bajas. La preocupación dominante —sociabilizar y hacer amigos— es coherente con la principal dificultad estructural de este grupo: integrarse a cursos, grupos y dinámicas que ya llevan un semestre formándose. El acompañamiento debería diseñarse específicamente para este perfil, no heredarse del protocolo de marzo.</p>
+    </div>
+  </div>
+
+  <!-- ===== 2026/2 · SANTIAGO — PEÑALOLÉN ===== -->
+  <div class="conc-block" data-periodo="P2" data-sede="STGO" style="display:none">
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-icon">01</div>
+        <div class="card-label">Perfil de ingreso</div>
+        <h3 class="conc-title">La sede que concentra los reingresos</h3>
+        <p class="conc-text">El <strong>40,4%</strong> de este grupo (21 de 52) ya tenía trayectoria universitaria previa —congeló estudios o venía de otra institución—, una proporción mayor que en Viña (19,0%). Es la sede que más recibe transferencias y reingresos en el ingreso de invierno.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">02</div>
+        <div class="card-label">Bienestar al ingreso</div>
+        <h3 class="conc-title">Prevalencia de salud mental menor que en Viña</h3>
+        <p class="conc-text">El <strong>21,2%</strong> declara diagnóstico o tratamiento activo (frente a 33,3% en Viña), aunque sigue siendo casi el doble que en el ingreso de marzo para esta misma sede (11,9%). El <strong>19,2%</strong> tuvo Programa de Integración Escolar.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">03</div>
+        <div class="card-label">Preparación académica</div>
+        <h3 class="conc-title">Preuniversitario como ruta dominante</h3>
+        <p class="conc-text">El <strong>78,8%</strong> se preparó vía preuniversitario, cifra muy similar a la de marzo (78,6%). El promedio de preparación percibida es <strong>6,04/7</strong>, el más alto de las 4 combinaciones sede×período, y <strong>71,2%</strong> se autoevalúa en el rango alto.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">04</div>
+        <div class="card-label">Integración social</div>
+        <h3 class="conc-title">Sociabilizar domina, pero con menor intensidad que en Viña</h3>
+        <p class="conc-text">El <strong>71,2%</strong> pone "sociabilizar y hacer amigos" en su top 3 (vs. 76,2% en Viña). Un dato relevante: "salud mental académica" aparece en el top 3 de solo el <strong>46,2%</strong>, notablemente menor que en Viña (61,9%).</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">05</div>
+        <div class="card-label">Uso de IA</div>
+        <h3 class="conc-title">Claude con presencia notable</h3>
+        <p class="conc-text">El 100% de quienes usan IA declara ChatGPT (<strong>63,5%</strong>) o Claude (Anthropic) (<strong>23,1%</strong>) como herramienta principal — la participación de Claude en esta sede es la más alta de las 4 combinaciones sede×período.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">06</div>
+        <div class="card-label">Demanda de acompañamiento</div>
+        <h3 class="conc-title">Hábitos de estudio, ligeramente por sobre lo disciplinar</h3>
+        <p class="conc-text">Hábitos de estudio (<strong>30,8%</strong>) supera levemente a acompañamiento disciplinar (<strong>26,9%</strong>), seguido de decisiones curriculares (<strong>21,2%</strong>) — coherente con la alta proporción de estudiantes que ya vienen de otra trayectoria universitaria.</p>
+      </div>
+    </div>
+
+    <div class="highlight" style="margin-top: 50px;">
+      <div class="highlight-tag">Reflexión final · 2026/2 — Santiago, Peñalolén</div>
+      <h3>La sede de los <em>reingresos</em>: buena autopercepción académica, menor prevalencia de salud mental</h3>
+      <p>De los 73 estudiantes del ingreso de invierno, <em>52</em> corresponden a Santiago. Es la sede con mayor proporción de trayectoria universitaria previa (<em>40,4%</em>) y con la autopercepción de preparación académica más alta de las 4 combinaciones sede×período (<em>6,04/7</em>). La prevalencia de diagnóstico de salud mental (<em>21,2%</em>) es notablemente menor que en Viña (<em>33,3%</em>), aunque sigue duplicando la de marzo para esta sede. La demanda de acompañamiento se reparte de forma más pareja entre hábitos de estudio y lo disciplinar, con una porción relevante pidiendo apoyo en decisiones curriculares — razonable en un grupo donde 4 de cada 10 ya transitó por otra experiencia universitaria. Con n=52, las lecturas son más robustas que en Viña, pero conviene seguir monitoreando cómo evoluciona esta cohorte particular durante el semestre.</p>
+    </div>
+  </div>
+
+  <!-- ===== 2026/2 · VIÑA DEL MAR ===== -->
+  <div class="conc-block" data-periodo="P2" data-sede="VINA" style="display:none">
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-icon">01</div>
+        <div class="card-label">Perfil de ingreso</div>
+        <h3 class="conc-title">Mayoritariamente egresados recientes de 4° medio</h3>
+        <p class="conc-text">El <strong>42,9%</strong> (9 de 21) viene directo de 4° medio, y solo <strong>19,0%</strong> tiene trayectoria universitaria previa — la proporción opuesta a Santiago. Con n=21, cada caso individual pesa cerca de 5 puntos porcentuales; conviene leer estas cifras con cautela.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">02</div>
+        <div class="card-label">Bienestar al ingreso</div>
+        <h3 class="conc-title">La prevalencia de salud mental más alta de las 4 combinaciones</h3>
+        <p class="conc-text">El <strong>33,3%</strong> declara diagnóstico o tratamiento activo (7 de 21 estudiantes), muy por sobre el 13,3% del ingreso de marzo en esta misma sede. El <strong>33,3%</strong> también tuvo Programa de Integración Escolar — la misma proporción exacta.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">03</div>
+        <div class="card-label">Preparación académica</div>
+        <h3 class="conc-title">Menor paso por preuniversitario que en Santiago</h3>
+        <p class="conc-text">El <strong>57,1%</strong> se preparó vía preuniversitario (vs. 78,8% en Santiago). El promedio de preparación percibida es <strong>5,81/7</strong>, el más bajo de las 4 combinaciones, aunque sin autoevaluaciones en el rango bajo.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">04</div>
+        <div class="card-label">Integración social</div>
+        <h3 class="conc-title">Preocupaciones elevadas en casi todas las dimensiones</h3>
+        <p class="conc-text">"Hábitos saludables" (<strong>81,0%</strong>), "aprender contenidos" y "decisiones curriculares" (ambas <strong>76,2%</strong>) están en el top 3 de una proporción muy alta de estudiantes — sistemáticamente más alto que en Santiago en casi todas las dimensiones medidas.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">05</div>
+        <div class="card-label">Uso de IA</div>
+        <h3 class="conc-title">ChatGPT domina con menor diversidad de herramientas</h3>
+        <p class="conc-text">El <strong>71,4%</strong> de quienes usan IA prefiere ChatGPT, con Gemini como segunda opción (<strong>23,8%</strong>) y una presencia mínima de Claude (<strong>4,8%</strong>) — patrón más concentrado que en Santiago.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">06</div>
+        <div class="card-label">Demanda de acompañamiento</div>
+        <h3 class="conc-title">Lo disciplinar como prioridad clara</h3>
+        <p class="conc-text">Acompañamiento disciplinar (<strong>38,1%</strong>) lidera con claridad sobre hábitos de estudio (<strong>28,6%</strong>) — a diferencia de Santiago donde ambas necesidades están más equilibradas.</p>
+      </div>
+    </div>
+
+    <div class="highlight" style="margin-top: 50px;">
+      <div class="highlight-tag">Reflexión final · 2026/2 — Viña del Mar</div>
+      <h3>Muestra pequeña (<em>n=21</em>) con señales de bienestar que ameritan atención</h3>
+      <p>De los 73 estudiantes del ingreso de invierno, <em>21</em> corresponden a Viña del Mar — la muestra más pequeña de las 4 combinaciones sede×período, por lo que cada lectura debe tomarse como una señal a monitorear, no como una conclusión estadísticamente robusta. Dicho eso, el patrón es consistente: <em>33,3%</em> de prevalencia de diagnóstico de salud mental (la más alta de las 4 combinaciones), preocupaciones elevadas en casi todas las dimensiones medidas (hábitos saludables, aprender contenidos, decisiones curriculares todas sobre 75%), y una autopercepción de preparación académica más baja que en Santiago (<em>5,81/7</em>). A diferencia del perfil santiaguino, este grupo viene mayoritariamente de 4° medio (<em>42,9%</em>) más que de reingresos universitarios. La combinación de baja n, alta prevalencia de necesidades declaradas y perfil más "tradicional" de ingreso sugiere que esta sede podría beneficiarse de un seguimiento cercano y personalizado para el grupo de invierno, más que de intervenciones masivas.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p class="footer-italic">Reporte de Caracterización Estudiantil · Cohorte 2026</p>
+  <p>Universidad Adolfo Ibáñez · Análisis basado en el cuestionario aplicado en cada período de ingreso</p>
+</footer>
+
+<script>
+// =====================================================
+// DATOS COMPLETOS POR SEDE
+// Fuente: archivo Excel original con 1.927 respuestas
+// Cada variable contiene UAI (total) / STGO / VINA
+// =====================================================
+
+const DB_P1 = {"sexo": {"UAI": {"M": 1086, "F": 841}, "STGO": {"M": 792, "F": 548}, "VINA": {"M": 294, "F": 293}}, "programa": {"UAI": {"INGENIERÍA CIVIL - PLAN COMÚN": 470, "INGENIERÍA COMERCIAL - PLAN COMÚN": 393, "DERECHO": 210, "INGENIERÍA COMERCIAL": 165, "PSICOLOGÍA": 142, "BACHILLERATO EN INGENIERÍA COMERCIAL": 98, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 72, "INGENIERÍA CIVIL INDUSTRIAL": 69, "INTERNATIONAL MANAGEMENT": 67, "INGENIERÍA EN NEGOCIOS Y TECNOLOGÍA": 66, "BACHILLERATO EN INGENIERÍA CIVIL": 50, "CARRERA DE DOBLE GRADO DERECHO - INGENIERÍA COMERCIAL": 47, "INGENIERÍA EN COMPUTER SCIENCE": 29, "CARRERA DE DOBLE TÍTULO INGENIERÍA COMERCIAL Y SOCIOLOGÍA": 28, "CARRERA DOBLE TÍTULO ARQUITECTURA E INGENIERÍA CIVIL INDUSTRIAL": 21}, "STGO": {"INGENIERÍA COMERCIAL - PLAN COMÚN": 393, "INGENIERÍA CIVIL - PLAN COMÚN": 380, "DERECHO": 121, "BACHILLERATO EN INGENIERÍA COMERCIAL": 98, "PSICOLOGÍA": 88, "BACHILLERATO EN INGENIERÍA CIVIL": 50, "INTERNATIONAL MANAGEMENT": 42, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 32, "INGENIERÍA EN COMPUTER SCIENCE": 29, "INGENIERÍA EN NEGOCIOS Y TECNOLOGÍA": 29, "CARRERA DE DOBLE GRADO DERECHO - INGENIERÍA COMERCIAL": 29, "CARRERA DE DOBLE TÍTULO INGENIERÍA COMERCIAL Y SOCIOLOGÍA": 28, "CARRERA DOBLE TÍTULO ARQUITECTURA E INGENIERÍA CIVIL INDUSTRIAL": 21}, "VINA": {"INGENIERÍA COMERCIAL": 165, "INGENIERÍA CIVIL - PLAN COMÚN": 90, "DERECHO": 89, "INGENIERÍA CIVIL INDUSTRIAL": 69, "PSICOLOGÍA": 54, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 40, "INGENIERÍA EN NEGOCIOS Y TECNOLOGÍA": 37, "INTERNATIONAL MANAGEMENT": 25, "CARRERA DE DOBLE GRADO DERECHO - INGENIERÍA COMERCIAL": 18}}, "vive_con": {"UAI": {"Ambos padres": 920, "Solo madre": 350, "Solo/a": 245, "Con otros familiares, distintos a mis padres": 243, "Con amigos o con pareja": 87, "Solo padre": 82}, "STGO": {"Ambos padres": 702, "Solo madre": 235, "Con otros familiares, distintos a mis padres": 169, "Solo/a": 136, "Solo padre": 56, "Con amigos o con pareja": 42}, "VINA": {"Ambos padres": 218, "Solo madre": 115, "Solo/a": 109, "Con otros familiares, distintos a mis padres": 74, "Con amigos o con pareja": 45, "Solo padre": 26}}, "establecimiento": {"UAI": {"Particular": 1527, "Particular subvencionado": 315, "Municipal/Público": 65, "Estudios en el extranjero": 20}, "STGO": {"Particular": 1125, "Particular subvencionado": 155, "Municipal/Público": 46, "Estudios en el extranjero": 14}, "VINA": {"Particular": 402, "Particular subvencionado": 160, "Municipal/Público": 19, "Estudios en el extranjero": 6}}, "provincia": {"UAI": {"Provincia de Santiago": 870, "Otra Región": 487, "Provincia de Valparaíso": 282, "Provincia de Chacabuco": 80, "Provincia de Marga Marga": 61, "Provincia de Quillota": 29, "Provincia de Cordillera": 28, "Provincia de Maipo": 27, "Provincia de Talagante": 17, "Extranjeros": 14, "Provincia de San Antonio": 12, "Provincia de San Felipe": 12, "Provincia de Melipilla": 4, "Provincia de Petrorca": 2, "Provincia de Los Andes": 2}, "STGO": {"Provincia de Santiago": 870, "Otra Región": 304, "Provincia de Chacabuco": 80, "Provincia de Cordillera": 28, "Provincia de Maipo": 27, "Provincia de Talagante": 17, "Extranjeros": 10, "Provincia de Melipilla": 4}, "VINA": {"Provincia de Valparaíso": 282, "Otra Región": 183, "Provincia de Marga Marga": 61, "Provincia de Quillota": 29, "Provincia de San Antonio": 12, "Provincia de San Felipe": 12, "Extranjeros": 4, "Provincia de Petrorca": 2, "Provincia de Los Andes": 2}}, "financiamiento": {"UAI": {"Lo financiará mi familia o algún familiar": 1342, "Crédito con Aval del Estado (CAE)": 450, "Beca otorgada por la UAI": 74, "Beca otorgada por el Ministerio de Educación": 43, "Con mi trabajo personal": 13, "Crédito bancario / Institución financiera": 5}, "STGO": {"Lo financiará mi familia o algún familiar": 959, "Crédito con Aval del Estado (CAE)": 308, "Beca otorgada por la UAI": 48, "Beca otorgada por el Ministerio de Educación": 15, "Con mi trabajo personal": 8, "Crédito bancario / Institución financiera": 2}, "VINA": {"Lo financiará mi familia o algún familiar": 383, "Crédito con Aval del Estado (CAE)": 142, "Beca otorgada por el Ministerio de Educación": 28, "Beca otorgada por la UAI": 26, "Con mi trabajo personal": 5, "Crédito bancario / Institución financiera": 3}}, "ingreso": {"UAI": {"De $792.134 y más": 1333, "De $284.709 a $792.143": 421, "De $148.930 a $284.709": 122, "De $0 a $148.930": 51}, "STGO": {"De $792.134 y más": 978, "De $284.709 a $792.143": 273, "De $148.930 a $284.709": 62, "De $0 a $148.930": 27}, "VINA": {"De $792.134 y más": 355, "De $284.709 a $792.143": 148, "De $148.930 a $284.709": 60, "De $0 a $148.930": 24}}, "edu_madre": {"UAI": {"Educación universitaria (incompleta o completa)": 982, "Estudios de postgrado, master, doctorado (incompletos o completos)": 467, "Educación superior técnica (incompleta o completa)": 294, "Educación media (incompleta o completa)": 171, "Educación básica (incompleta o completa)": 9, "Sin estudios": 4}, "STGO": {"Educación universitaria (incompleta o completa)": 689, "Estudios de postgrado, master, doctorado (incompletos o completos)": 353, "Educación superior técnica (incompleta o completa)": 187, "Educación media (incompleta o completa)": 103, "Educación básica (incompleta o completa)": 6, "Sin estudios": 2}, "VINA": {"Educación universitaria (incompleta o completa)": 293, "Estudios de postgrado, master, doctorado (incompletos o completos)": 114, "Educación superior técnica (incompleta o completa)": 107, "Educación media (incompleta o completa)": 68, "Educación básica (incompleta o completa)": 3, "Sin estudios": 2}}, "edu_padre": {"UAI": {"Educación universitaria (incompleta o completa)": 920, "Estudios de postgrado, master, doctorado (incompletos o completos)": 652, "Educación superior técnica (incompleta o completa)": 200, "Educación media (incompleta o completa)": 132, "Educación básica (incompleta o completa)": 12, "Sin estudios": 11}, "STGO": {"Educación universitaria (incompleta o completa)": 651, "Estudios de postgrado, master, doctorado (incompletos o completos)": 486, "Educación superior técnica (incompleta o completa)": 113, "Educación media (incompleta o completa)": 78, "Sin estudios": 8, "Educación básica (incompleta o completa)": 4}, "VINA": {"Educación universitaria (incompleta o completa)": 269, "Estudios de postgrado, master, doctorado (incompletos o completos)": 166, "Educación superior técnica (incompleta o completa)": 87, "Educación media (incompleta o completa)": 54, "Educación básica (incompleta o completa)": 8, "Sin estudios": 3}}, "factor_carrera": {"UAI": {"Vocación (siempre quise estudiar esta carrera)": 739, "Oportunidades laborales de los egresados de la carrera": 511, "Su malla, asignaturas o cursos": 253, "Prestigio de la carrera – su nivel académico": 224, "Las alternativas de internacionalización": 101, "Me la recomendaron familiares o conocidos": 96, "Los profesores y profesoras de la Facultad": 3}, "STGO": {"Vocación (siempre quise estudiar esta carrera)": 508, "Oportunidades laborales de los egresados de la carrera": 371, "Su malla, asignaturas o cursos": 179, "Prestigio de la carrera – su nivel académico": 150, "Me la recomendaron familiares o conocidos": 68, "Las alternativas de internacionalización": 61, "Los profesores y profesoras de la Facultad": 3}, "VINA": {"Vocación (siempre quise estudiar esta carrera)": 231, "Oportunidades laborales de los egresados de la carrera": 140, "Su malla, asignaturas o cursos": 74, "Prestigio de la carrera – su nivel académico": 74, "Las alternativas de internacionalización": 40, "Me la recomendaron familiares o conocidos": 28}}, "prep_academica": {"UAI": {"6": 740, "5": 555, "7": 451, "4": 140, "3": 31, "2": 9, "1": 1}, "STGO": {"6": 523, "5": 400, "7": 296, "4": 98, "3": 17, "2": 6}, "VINA": {"6": 217, "7": 155, "5": 155, "4": 42, "3": 14, "2": 3, "1": 1}}, "sabes_trabajo": {"UAI": {"Si": 1691, "No": 236}, "STGO": {"Si": 1168, "No": 172}, "VINA": {"Si": 523, "No": 64}}, "salud_mental": {"UAI": {"No": 1593, "Si": 238, "No quiero entregar esta información": 96}, "STGO": {"No": 1113, "Si": 160, "No quiero entregar esta información": 67}, "VINA": {"No": 480, "Si": 78, "No quiero entregar esta información": 29}}, "tiempo_libre": {"UAI": {"Actividades deportivas (selecciones, talleres, etc.)": 1002, "Actividades recreativas (ver series, videojuegos, televisión, etc.)": 600, "Actividades artísticas (tocar instrumentos, danza, pintura, etc.)": 187, "Actividades sociales (colectivos sociales, políticos o religiosos)": 109, "Actividades culturales (visita a museos, teatro, folclore, etc.)": 29}, "STGO": {"Actividades deportivas (selecciones, talleres, etc.)": 701, "Actividades recreativas (ver series, videojuegos, televisión, etc.)": 409, "Actividades artísticas (tocar instrumentos, danza, pintura, etc.)": 129, "Actividades sociales (colectivos sociales, políticos o religiosos)": 83, "Actividades culturales (visita a museos, teatro, folclore, etc.)": 18}, "VINA": {"Actividades deportivas (selecciones, talleres, etc.)": 301, "Actividades recreativas (ver series, videojuegos, televisión, etc.)": 191, "Actividades artísticas (tocar instrumentos, danza, pintura, etc.)": 58, "Actividades sociales (colectivos sociales, políticos o religiosos)": 26, "Actividades culturales (visita a museos, teatro, folclore, etc.)": 11}}, "llegada": {"UAI": {"Bus de acercamiento": 1194, "Vehículo propio": 352, "Transporte público": 163, "Carpooling (viaje compartido)": 104, "Lo trae un familiar": 102, "Aplicaciones como Awto, Uber u otra": 12}, "STGO": {"Bus de acercamiento": 822, "Vehículo propio": 261, "Transporte público": 111, "Carpooling (viaje compartido)": 86, "Lo trae un familiar": 52, "Aplicaciones como Awto, Uber u otra": 8}, "VINA": {"Bus de acercamiento": 372, "Vehículo propio": 91, "Transporte público": 52, "Lo trae un familiar": 50, "Carpooling (viaje compartido)": 18, "Aplicaciones como Awto, Uber u otra": 4}}, "demora": {"UAI": {"46 minutos-1 hora": 584, "31-45 minutos": 438, "1-2 horas": 382, "21-30 minutos": 317, "5-20 minutos": 178, "Más de 2 horas": 28}, "STGO": {"46 minutos-1 hora": 476, "1-2 horas": 324, "31-45 minutos": 287, "21-30 minutos": 138, "5-20 minutos": 91, "Más de 2 horas": 24}, "VINA": {"21-30 minutos": 179, "31-45 minutos": 151, "46 minutos-1 hora": 108, "5-20 minutos": 87, "1-2 horas": 58, "Más de 2 horas": 4}}, "canal": {"UAI": {"Instagram": 1164, "Correo electónico": 631, "Página web": 63, "TikTok": 47, "Ninguna": 19, "X (Twitter)": 2, "Facebook": 1}, "STGO": {"Instagram": 791, "Correo electónico": 465, "Página web": 37, "TikTok": 30, "Ninguna": 14, "X (Twitter)": 2, "Facebook": 1}, "VINA": {"Instagram": 373, "Correo electónico": 166, "Página web": 26, "TikTok": 17, "Ninguna": 5}}, "ia_uso": {"UAI": {"Sí, ocasionalmente": 1172, "Sí, con frecuencia": 563, "Solo una o dos veces": 146, "No, nunca": 46}, "STGO": {"Sí, ocasionalmente": 812, "Sí, con frecuencia": 424, "Solo una o dos veces": 80, "No, nunca": 24}, "VINA": {"Sí, ocasionalmente": 360, "Sí, con frecuencia": 139, "Solo una o dos veces": 66, "No, nunca": 22}}, "ia_fines": {"UAI": {"Para estudiar o hacer tareas escolares": 1137, "Para trabajo personal (escritura, diseño, organización)": 309, "Para proyectos extracurriculares (emprendimiento, creación de contenido, investigación, entre otros)": 296, "Para entretenimiento (juegos, generación de imágenes, música, entre otros)": 147, "e)\tNo he utilizado IA": 38}, "STGO": {"Para estudiar o hacer tareas escolares": 819, "Para trabajo personal (escritura, diseño, organización)": 207, "Para proyectos extracurriculares (emprendimiento, creación de contenido, investigación, entre otros)": 203, "Para entretenimiento (juegos, generación de imágenes, música, entre otros)": 91, "e)\tNo he utilizado IA": 20}, "VINA": {"Para estudiar o hacer tareas escolares": 318, "Para trabajo personal (escritura, diseño, organización)": 102, "Para proyectos extracurriculares (emprendimiento, creación de contenido, investigación, entre otros)": 93, "Para entretenimiento (juegos, generación de imágenes, música, entre otros)": 56, "e)\tNo he utilizado IA": 18}}, "ia_herramienta": {"UAI": {"ChatGPT": 1579, "Gemini (Google)": 218, "Ninguna": 38, "Copilot (Microsoft)": 33, "Meta AI": 18, "Claude (Anthropic)": 15, "Otras": 26}, "STGO": {"ChatGPT": 1114, "Gemini (Google)": 143, "Copilot (Microsoft)": 22, "Ninguna": 20, "Claude (Anthropic)": 13, "Meta AI": 7, "Otras": 21}, "VINA": {"ChatGPT": 465, "Gemini (Google)": 75, "Ninguna": 18, "Copilot (Microsoft)": 11, "Meta AI": 11, "Otras": 7}}, "ia_prompt": {"UAI": {"Moderadamente detallado (indico el tema principal y algunas instrucciones)": 1036, "Muy detallado (incluyo contexto, restricciones, formato de salida, ejemplos)": 522, "Poco detallado (solo escribo lo que quiero sin mucho contexto)": 224, "Nunca he usado prompts específicos": 122}, "STGO": {"Moderadamente detallado (indico el tema principal y algunas instrucciones)": 733, "Muy detallado (incluyo contexto, restricciones, formato de salida, ejemplos)": 367, "Poco detallado (solo escribo lo que quiero sin mucho contexto)": 155, "Nunca he usado prompts específicos": 73}, "VINA": {"Moderadamente detallado (indico el tema principal y algunas instrucciones)": 303, "Muy detallado (incluyo contexto, restricciones, formato de salida, ejemplos)": 155, "Poco detallado (solo escribo lo que quiero sin mucho contexto)": 69, "Nunca he usado prompts específicos": 49}}, "ia_proposito": {"UAI": {"Planificación / organización": 778, "Textos académicos / tareas": 443, "Ninguno / nunca usó prompts": 192, "Contenido creativo": 166, "Imágenes / diseño": 153, "Código / ayuda técnica": 96, "Otros": 64}, "STGO": {"Planificación / organización": 533, "Textos académicos / tareas": 341, "Ninguno / nunca usó prompts": 125, "Contenido creativo": 109, "Imágenes / diseño": 96, "Código / ayuda técnica": 70, "Otros": 46}, "VINA": {"Planificación / organización": 245, "Textos académicos / tareas": 102, "Ninguno / nunca usó prompts": 67, "Contenido creativo": 57, "Imágenes / diseño": 57, "Código / ayuda técnica": 26, "Otros": 18}}, "abp": {"UAI": {"No": 1319, "Si": 608}, "STGO": {"No": 924, "Si": 416}, "VINA": {"No": 395, "Si": 192}}, "intl_interes": {"UAI": {"Sí": 1781, "No": 146}, "STGO": {"Sí": 1238, "No": 102}, "VINA": {"Sí": 543, "No": 44}}, "intl_init": {"UAI": {"Intercambio académico semestral": 1535, "Programas cortos (10-14 días)": 752, "Actividades en el campus": 620, "Intercambio en investigación": 581, "Agrupaciones estudiantiles": 509, "Otras opciones": 62}, "STGO": {"Intercambio académico semestral": 1067, "Programas cortos (10-14 días)": 513, "Actividades en el campus": 440, "Intercambio en investigación": 417, "Agrupaciones estudiantiles": 358, "Otras opciones": 45}, "VINA": {"Intercambio académico semestral": 468, "Programas cortos (10-14 días)": 239, "Actividades en el campus": 180, "Intercambio en investigación": 164, "Agrupaciones estudiantiles": 151, "Otras opciones": 17}}, "tiempo_uni": {"UAI": {"Actividades deportivas (selecciones, clases, gimnasio)": 1203, "Actividades académicas (ayudantías, tutorías, investigación, etc.)": 212, "Talleres co-curriculares (Excel, pintura, ajedrez, fotografía, danza, etc.)": 181, "Actividades de acción social y voluntariado": 136, "Actividades culturales (tocatas, musicales, festivales, intervenciones artísticas, etc.)": 102, "Organizaciones estudiantiles (representantes estudiantiles y grupos de interés)": 93}, "STGO": {"Actividades deportivas (selecciones, clases, gimnasio)": 853, "Actividades académicas (ayudantías, tutorías, investigación, etc.)": 145, "Talleres co-curriculares (Excel, pintura, ajedrez, fotografía, danza, etc.)": 128, "Actividades de acción social y voluntariado": 87, "Actividades culturales (tocatas, musicales, festivales, intervenciones artísticas, etc.)": 70, "Organizaciones estudiantiles (representantes estudiantiles y grupos de interés)": 57}, "VINA": {"Actividades deportivas (selecciones, clases, gimnasio)": 350, "Actividades académicas (ayudantías, tutorías, investigación, etc.)": 67, "Talleres co-curriculares (Excel, pintura, ajedrez, fotografía, danza, etc.)": 53, "Actividades de acción social y voluntariado": 49, "Organizaciones estudiantiles (representantes estudiantiles y grupos de interés)": 36, "Actividades culturales (tocatas, musicales, festivales, intervenciones artísticas, etc.)": 32}}, "experiencia_ideal": {"UAI": {"Que me entregue herramientas para ser un destacado profesional.": 1138, "Que me permita impulsar emprendimientos e ideas innovadoras.": 540, "Que me haga sentir parte de una comunidad y grupo de pares.": 119, "Que me oriente para encontrar mi vocación y futura carrera.": 72, "Que sea simple y me lleve a obtener un título profesional.": 58}, "STGO": {"Que me entregue herramientas para ser un destacado profesional.": 774, "Que me permita impulsar emprendimientos e ideas innovadoras.": 392, "Que me haga sentir parte de una comunidad y grupo de pares.": 79, "Que me oriente para encontrar mi vocación y futura carrera.": 56, "Que sea simple y me lleve a obtener un título profesional.": 39}, "VINA": {"Que me entregue herramientas para ser un destacado profesional.": 364, "Que me permita impulsar emprendimientos e ideas innovadoras.": 148, "Que me haga sentir parte de una comunidad y grupo de pares.": 40, "Que sea simple y me lleve a obtener un título profesional.": 19, "Que me oriente para encontrar mi vocación y futura carrera.": 16}}, "valoras": {"UAI": {"Poder acceder a una formación académica de prestigio y de excelencia.": 606, "Desarrollar mi creatividad y habilidades de emprendimiento.": 551, "El estatus e independencia que me dará en un futuro cercano.": 272, "Poder integrarme a una comunidad universitaria y grupos de participación estudiantil.": 270, "Conocerme mejor a mí mismo, mis talentos e intereses.": 228}, "STGO": {"Poder acceder a una formación académica de prestigio y de excelencia.": 404, "Desarrollar mi creatividad y habilidades de emprendimiento.": 389, "El estatus e independencia que me dará en un futuro cercano.": 195, "Poder integrarme a una comunidad universitaria y grupos de participación estudiantil.": 185, "Conocerme mejor a mí mismo, mis talentos e intereses.": 167}, "VINA": {"Poder acceder a una formación académica de prestigio y de excelencia.": 202, "Desarrollar mi creatividad y habilidades de emprendimiento.": 162, "Poder integrarme a una comunidad universitaria y grupos de participación estudiantil.": 85, "El estatus e independencia que me dará en un futuro cercano.": 77, "Conocerme mejor a mí mismo, mis talentos e intereses.": 61}}, "lema": {"UAI": {"\"Formando los líderes profesionales del mañana\"": 927, "\"Camino al éxito profesional\"": 501, "\"La universidad del emprendimiento\"": 194, "\"Una comunidad para crecer\"": 167, "\"Encuentra tu vocación y tu futuro profesional\"": 138}, "STGO": {"\"Formando los líderes profesionales del mañana\"": 625, "\"Camino al éxito profesional\"": 360, "\"La universidad del emprendimiento\"": 137, "\"Una comunidad para crecer\"": 114, "\"Encuentra tu vocación y tu futuro profesional\"": 104}, "VINA": {"\"Formando los líderes profesionales del mañana\"": 302, "\"Camino al éxito profesional\"": 141, "\"La universidad del emprendimiento\"": 57, "\"Una comunidad para crecer\"": 53, "\"Encuentra tu vocación y tu futuro profesional\"": 34}}, "prestigio": {"UAI": {"Fomentar la innovación, creatividad y espíritu emprendedor.": 603, "Asegurar una eficiente empleabilidad de sus graduados.": 402, "Mantener un alto estándar académico y de exigencia.": 361, "Acompañar al estudiante en la definición de su vocación y futuro.": 338, "Generar identidad, sentido de comunidad y trabajo colaborativo.": 223}, "STGO": {"Fomentar la innovación, creatividad y espíritu emprendedor.": 415, "Asegurar una eficiente empleabilidad de sus graduados.": 285, "Mantener un alto estándar académico y de exigencia.": 270, "Acompañar al estudiante en la definición de su vocación y futuro.": 225, "Generar identidad, sentido de comunidad y trabajo colaborativo.": 145}, "VINA": {"Fomentar la innovación, creatividad y espíritu emprendedor.": 188, "Asegurar una eficiente empleabilidad de sus graduados.": 117, "Acompañar al estudiante en la definición de su vocación y futuro.": 113, "Mantener un alto estándar académico y de exigencia.": 91, "Generar identidad, sentido de comunidad y trabajo colaborativo.": 78}}, "expectativas": {"UAI": {"Que entregue más herramientas e información sobre el mundo profesional": 1073, "Que acompañe mejor la elección de especialización profesional de los estudiantes.": 346, "Mayor acceso y apoyo a emprendimientos estudiantiles.": 301, "Más espacios e instancias para el trabajo en equipo y colaborativo.": 162, "Servicios más rápidos y efectivos en los procesos académicos.": 45}, "STGO": {"Que entregue más herramientas e información sobre el mundo profesional": 754, "Que acompañe mejor la elección de especialización profesional de los estudiantes.": 226, "Mayor acceso y apoyo a emprendimientos estudiantiles.": 217, "Más espacios e instancias para el trabajo en equipo y colaborativo.": 114, "Servicios más rápidos y efectivos en los procesos académicos.": 29}, "VINA": {"Que entregue más herramientas e información sobre el mundo profesional": 319, "Que acompañe mejor la elección de especialización profesional de los estudiantes.": 120, "Mayor acceso y apoyo a emprendimientos estudiantiles.": 84, "Más espacios e instancias para el trabajo en equipo y colaborativo.": 48, "Servicios más rápidos y efectivos en los procesos académicos.": 16}}, "acompanamiento": {"UAI": {"Acompañamiento disciplinar (repasos)": 968, "Hábitos de estudio": 531, "Decisiones curriculares": 141, "No necesitaré acompañamiento": 104, "Sociabilizar / hacer amigos": 87, "Bienestar y salud mental": 77, "Otros / Combinaciones": 19}, "STGO": {"Acompañamiento disciplinar (repasos)": 670, "Hábitos de estudio": 369, "Decisiones curriculares": 99, "No necesitaré acompañamiento": 77, "Sociabilizar / hacer amigos": 63, "Bienestar y salud mental": 50, "Otros / Combinaciones": 12}, "VINA": {"Acompañamiento disciplinar (repasos)": 298, "Hábitos de estudio": 162, "Decisiones curriculares": 42, "Bienestar y salud mental": 27, "No necesitaré acompañamiento": 27, "Sociabilizar / hacer amigos": 24, "Otros / Combinaciones": 7}}, "aprendizaje": {"UAI": {"Aprenderé alternando las tres opciones anteriores": 1623, "Los docentes me enseñarán": 149, "Yo estudiaré": 119, "Aprenderé con mis compañeros": 36}, "STGO": {"Aprenderé alternando las tres opciones anteriores": 1130, "Los docentes me enseñarán": 102, "Yo estudiaré": 80, "Aprenderé con mis compañeros": 28}, "VINA": {"Aprenderé alternando las tres opciones anteriores": 493, "Los docentes me enseñarán": 47, "Yo estudiaré": 39, "Aprenderé con mis compañeros": 8}}, "prep_paes": {"UAI": {"Preuniversitario": 1425, "Me preparé por mi cuenta": 284, "Clases particulares": 117, "No me preparé": 55, "Otras vías": 25, "Admisión especial / No rindió": 20}, "STGO": {"Preuniversitario": 1053, "Me preparé por mi cuenta": 152, "Clases particulares": 66, "No me preparé": 30, "Otras vías": 20, "Admisión especial / No rindió": 18}, "VINA": {"Preuniversitario": 372, "Me preparé por mi cuenta": 132, "Clases particulares": 51, "No me preparé": 25, "Otras vías": 5, "Admisión especial / No rindió": 2}}, "discapacidad": {"UAI": {"Sin discapacidad": 1825, "Prefiere no informar": 41, "Discapacidad visual": 26, "TDAH / Déficit atencional": 12, "Discapacidad cognitiva": 8, "Otra condición de salud": 5, "Discapacidad motora / física": 4, "Otras condiciones declaradas": 6}, "STGO": {"Sin discapacidad": 1275, "Prefiere no informar": 27, "Discapacidad visual": 14, "TDAH / Déficit atencional": 10, "Discapacidad cognitiva": 6, "TEA / Autismo": 2, "Otra condición de salud": 2, "Otras condiciones declaradas": 4}, "VINA": {"Sin discapacidad": 550, "Prefiere no informar": 14, "Discapacidad visual": 12, "Otra condición de salud": 3, "Discapacidad motora / física": 2, "Discapacidad cognitiva": 2, "TDAH / Déficit atencional": 2, "Otras condiciones declaradas": 2}}, "salud_mental_por_sexo": {"UAI": {"F": 19.4, "M": 6.9}, "STGO": {"F": 18.8, "M": 7.2}, "VINA": {"F": 20.5, "M": 6.1}}, "prep_acad_promedio": {"UAI": 5.73, "STGO": 5.72, "VINA": 5.76}, "prep_acad_levels": {"UAI": {"alto_pct": 61.8, "bajo_pct": 2.1, "alto_n": 1191, "bajo_n": 41}, "STGO": {"alto_pct": 61.1, "bajo_pct": 1.7, "alto_n": 819, "bajo_n": 23}, "VINA": {"alto_pct": 63.4, "bajo_pct": 3.1, "alto_n": 372, "bajo_n": 18}}, "preocupaciones_top3": {"UAI": {"Estar lejos de la familia": 46.7, "Sociabilizar / hacer amigos": 67.0, "Gestionar tiempos": 44.0, "Aprender contenidos": 51.3, "Hábitos saludables": 66.9, "Salud mental académica": 59.5, "Decisiones curriculares": 51.2}, "STGO": {"Estar lejos de la familia": 49.0, "Sociabilizar / hacer amigos": 67.6, "Gestionar tiempos": 42.8, "Aprender contenidos": 50.7, "Hábitos saludables": 67.6, "Salud mental académica": 59.2, "Decisiones curriculares": 51.1}, "VINA": {"Estar lejos de la familia": 41.6, "Sociabilizar / hacer amigos": 65.6, "Gestionar tiempos": 46.7, "Aprender contenidos": 52.5, "Hábitos saludables": 65.4, "Salud mental académica": 60.3, "Decisiones curriculares": 51.4}}, "habitos": {"UAI": {"Org. tiempo influye": 94.4, "Usa método organización": 67.2, "Prioriza actividades": 94.0, "Planifica anticipadamente": 86.2, "Una tarea a la vez": 74.4, "Considera descanso": 76.5}, "STGO": {"Org. tiempo influye": 94.6, "Usa método organización": 66.4, "Prioriza actividades": 94.6, "Planifica anticipadamente": 86.1, "Una tarea a la vez": 74.5, "Considera descanso": 76.0}, "VINA": {"Org. tiempo influye": 94.0, "Usa método organización": 68.8, "Prioriza actividades": 92.7, "Planifica anticipadamente": 86.4, "Una tarea a la vez": 74.3, "Considera descanso": 77.7}}, "autopercepcion": {"UAI": {"Pido ayuda": 76.3, "Confío en mí": 85.6, "Persevero": 93.9, "Reflexiono al decidir": 89.4, "Seguridad": 70.6, "Reflexiono ante errores": 79.7, "Uso varias fuentes": 84.5, "Reconozco errores": 87.8, "Divido problemas": 60.3}, "STGO": {"Pido ayuda": 76.3, "Confío en mí": 85.5, "Persevero": 94.0, "Reflexiono al decidir": 89.5, "Seguridad": 71.5, "Reflexiono ante errores": 80.5, "Uso varias fuentes": 84.7, "Reconozco errores": 87.5, "Divido problemas": 58.3}, "VINA": {"Pido ayuda": 76.1, "Confío en mí": 85.7, "Persevero": 93.7, "Reflexiono al decidir": 89.1, "Seguridad": 68.7, "Reflexiono ante errores": 77.9, "Uso varias fuentes": 84.0, "Reconozco errores": 88.2, "Divido problemas": 64.9}}, "intl_por_programa": {"UAI": {"INTERNATIONAL MANAGEMENT": 100.0, "CARRERA DE DOBLE TÍTULO INGENIERÍA COMERCIAL Y SOCIOLOGÍA": 96.4, "CARRERA DE DOBLE GRADO DERECHO - INGENIERÍA COMERCIAL": 95.7, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 94.4, "INGENIERÍA COMERCIAL - PLAN COMÚN": 93.9, "PSICOLOGÍA": 93.7, "INGENIERÍA COMERCIAL": 93.3, "INGENIERÍA EN COMPUTER SCIENCE": 93.1, "INGENIERÍA CIVIL - PLAN COMÚN": 91.7, "DERECHO": 91.0}, "STGO": {"CARRERA DE DOBLE GRADO DERECHO - INGENIERÍA COMERCIAL": 100.0, "INTERNATIONAL MANAGEMENT": 100.0, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 96.9, "CARRERA DE DOBLE TÍTULO INGENIERÍA COMERCIAL Y SOCIOLOGÍA": 96.4, "INGENIERÍA COMERCIAL - PLAN COMÚN": 93.9, "INGENIERÍA EN COMPUTER SCIENCE": 93.1, "INGENIERÍA CIVIL - PLAN COMÚN": 92.4, "PSICOLOGÍA": 92.0, "DERECHO": 89.3, "BACHILLERATO EN INGENIERÍA COMERCIAL": 88.8}, "VINA": {"INTERNATIONAL MANAGEMENT": 100.0, "PSICOLOGÍA": 96.3, "INGENIERÍA EN NEGOCIOS Y TECNOLOGÍA": 94.6, "DERECHO": 93.3, "INGENIERÍA COMERCIAL": 93.3, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 92.5, "CARRERA DE DOBLE GRADO DERECHO - INGENIERÍA COMERCIAL": 88.9, "INGENIERÍA CIVIL - PLAN COMÚN": 88.9, "INGENIERÍA CIVIL INDUSTRIAL": 88.4}}, "programas_por_sede": {"STGO": {"INGENIERÍA COMERCIAL - PLAN COMÚN": 393, "INGENIERÍA CIVIL - PLAN COMÚN": 380, "DERECHO": 121, "BACHILLERATO EN INGENIERÍA COMERCIAL": 98, "PSICOLOGÍA": 88, "BACHILLERATO EN INGENIERÍA CIVIL": 50, "INTERNATIONAL MANAGEMENT": 42, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 32, "INGENIERÍA EN COMPUTER SCIENCE": 29, "INGENIERÍA EN NEGOCIOS Y TECNOLOGÍA": 29, "CARRERA DE DOBLE GRADO DERECHO - INGENIERÍA COMERCIAL": 29, "CARRERA DE DOBLE TÍTULO INGENIERÍA COMERCIAL Y SOCIOLOGÍA": 28, "CARRERA DOBLE TÍTULO ARQUITECTURA E INGENIERÍA CIVIL INDUSTRIAL": 21}, "VINA": {"INGENIERÍA COMERCIAL": 165, "INGENIERÍA CIVIL - PLAN COMÚN": 90, "DERECHO": 89, "INGENIERÍA CIVIL INDUSTRIAL": 69, "PSICOLOGÍA": 54, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 40, "INGENIERÍA EN NEGOCIOS Y TECNOLOGÍA": 37, "INTERNATIONAL MANAGEMENT": 25, "CARRERA DE DOBLE GRADO DERECHO - INGENIERÍA COMERCIAL": 18}}, "_totals": {"UAI": 1927, "STGO": 1340, "VINA": 587}, "_programas_count": {"UAI": 15, "STGO": 13, "VINA": 9}};
+
+// ------------------------------------------------------------
+// DATOS PERÍODO 2026/2 (ingreso de segundo semestre)
+// Estructura por sede (UAI/STGO/VINA), igual que DB_P1: n = 73 (52 STGO, 21 VINA)
+// ------------------------------------------------------------
+const DB_P2 = {"vive_con": {"UAI": {"Ambos padres": 40, "Solo madre": 15, "Con otros familiares, distintos a mis padres": 7, "Solo/a": 6, "Solo padre": 4, "Con amigos o con pareja": 1}, "STGO": {"Ambos padres": 33, "Solo madre": 9, "Con otros familiares, distintos a mis padres": 6, "Solo/a": 3, "Solo padre": 1}, "VINA": {"Ambos padres": 7, "Solo madre": 6, "Solo/a": 3, "Solo padre": 3, "Con otros familiares, distintos a mis padres": 1, "Con amigos o con pareja": 1}}, "establecimiento": {"UAI": {"Particular": 63, "Particular subvencionado": 4, "Estudios en el extranjero": 4, "Municipal/Público": 2}, "STGO": {"Particular": 46, "Particular subvencionado": 2, "Municipal/Público": 2, "Estudios en el extranjero": 2}, "VINA": {"Particular": 17, "Estudios en el extranjero": 2, "Particular subvencionado": 2}}, "financiamiento": {"UAI": {"Lo financiará mi familia o algún familiar": 57, "Crédito con Aval del Estado (CAE)": 14, "Con mi trabajo personal": 1, "Beca otorgada por el Ministerio de Educación": 1}, "STGO": {"Lo financiará mi familia o algún familiar": 42, "Crédito con Aval del Estado (CAE)": 8, "Con mi trabajo personal": 1, "Beca otorgada por el Ministerio de Educación": 1}, "VINA": {"Lo financiará mi familia o algún familiar": 15, "Crédito con Aval del Estado (CAE)": 6}}, "ingreso": {"UAI": {"De $792.134 y más": 50, "De $284.709 a $792.143": 18, "De $148.930 a $284.709": 4, "De $0 a $148.930": 1}, "STGO": {"De $792.134 y más": 38, "De $284.709 a $792.143": 10, "De $148.930 a $284.709": 3, "De $0 a $148.930": 1}, "VINA": {"De $792.134 y más": 12, "De $284.709 a $792.143": 8, "De $148.930 a $284.709": 1}}, "edu_madre": {"UAI": {"Educación universitaria (incompleta o completa)": 34, "Estudios de postgrado, master, doctorado (incompletos o completos)": 19, "Educación superior técnica (incompleta o completa)": 11, "Educación media (incompleta o completa)": 9}, "STGO": {"Educación universitaria (incompleta o completa)": 24, "Estudios de postgrado, master, doctorado (incompletos o completos)": 13, "Educación media (incompleta o completa)": 8, "Educación superior técnica (incompleta o completa)": 7}, "VINA": {"Educación universitaria (incompleta o completa)": 10, "Estudios de postgrado, master, doctorado (incompletos o completos)": 6, "Educación superior técnica (incompleta o completa)": 4, "Educación media (incompleta o completa)": 1}}, "edu_padre": {"UAI": {"Estudios de postgrado, master, doctorado (incompletos o completos)": 32, "Educación universitaria (incompleta o completa)": 26, "Educación superior técnica (incompleta o completa)": 10, "Educación media (incompleta o completa)": 4, "Sin estudios": 1}, "STGO": {"Estudios de postgrado, master, doctorado (incompletos o completos)": 22, "Educación universitaria (incompleta o completa)": 21, "Educación superior técnica (incompleta o completa)": 6, "Educación media (incompleta o completa)": 2, "Sin estudios": 1}, "VINA": {"Estudios de postgrado, master, doctorado (incompletos o completos)": 10, "Educación universitaria (incompleta o completa)": 5, "Educación superior técnica (incompleta o completa)": 4, "Educación media (incompleta o completa)": 2}}, "factor_carrera": {"UAI": {"Vocación (siempre quise estudiar esta carrera)": 29, "Oportunidades laborales de los egresados de la carrera": 14, "Su malla, asignaturas o cursos": 14, "Prestigio de la carrera – su nivel académico": 12, "Las alternativas de internacionalización": 2, "Me la recomendaron familiares o conocidos": 2}, "STGO": {"Vocación (siempre quise estudiar esta carrera)": 22, "Oportunidades laborales de los egresados de la carrera": 10, "Su malla, asignaturas o cursos": 10, "Prestigio de la carrera – su nivel académico": 7, "Me la recomendaron familiares o conocidos": 2, "Las alternativas de internacionalización": 1}, "VINA": {"Vocación (siempre quise estudiar esta carrera)": 7, "Prestigio de la carrera – su nivel académico": 5, "Oportunidades laborales de los egresados de la carrera": 4, "Su malla, asignaturas o cursos": 4, "Las alternativas de internacionalización": 1}}, "prep_academica": {"UAI": {"7": 26, "6": 23, "5": 20, "4": 4}, "STGO": {"7": 19, "6": 18, "5": 13, "4": 2}, "VINA": {"5": 7, "7": 7, "6": 5, "4": 2}}, "sabes_trabajo": {"UAI": {"Si": 71, "No": 2}, "STGO": {"Si": 50, "No": 2}, "VINA": {"Si": 21}}, "salud_mental": {"UAI": {"No": 50, "Si": 18, "No quiero entregar esta información": 5}, "STGO": {"No": 38, "Si": 11, "No quiero entregar esta información": 3}, "VINA": {"No": 12, "Si": 7, "No quiero entregar esta información": 2}}, "tiempo_libre": {"UAI": {"Actividades deportivas (selecciones, talleres, etc.)": 42, "Actividades recreativas (ver series, videojuegos, televisión, etc.)": 13, "Actividades artísticas (tocar instrumentos, danza, pintura, etc.)": 12, "Actividades sociales (colectivos sociales, políticos o religiosos)": 5, "Actividades culturales (visita a museos, teatro, folclore, etc.)": 1}, "STGO": {"Actividades deportivas (selecciones, talleres, etc.)": 32, "Actividades recreativas (ver series, videojuegos, televisión, etc.)": 11, "Actividades artísticas (tocar instrumentos, danza, pintura, etc.)": 6, "Actividades sociales (colectivos sociales, políticos o religiosos)": 3}, "VINA": {"Actividades deportivas (selecciones, talleres, etc.)": 10, "Actividades artísticas (tocar instrumentos, danza, pintura, etc.)": 6, "Actividades recreativas (ver series, videojuegos, televisión, etc.)": 2, "Actividades sociales (colectivos sociales, políticos o religiosos)": 2, "Actividades culturales (visita a museos, teatro, folclore, etc.)": 1}}, "llegada": {"UAI": {"Bus de acercamiento": 49, "Vehículo propio": 13, "Carpooling (viaje compartido)": 4, "Lo trae un familiar": 3, "Transporte público": 3, "Aplicaciones como Awto, Uber u otra": 1}, "STGO": {"Bus de acercamiento": 37, "Vehículo propio": 9, "Lo trae un familiar": 3, "Carpooling (viaje compartido)": 3}, "VINA": {"Bus de acercamiento": 12, "Vehículo propio": 4, "Transporte público": 3, "Carpooling (viaje compartido)": 1, "Aplicaciones como Awto, Uber u otra": 1}}, "demora": {"UAI": {"46 minutos-1 hora": 19, "1-2 horas": 14, "31-45 minutos": 14, "21-30 minutos": 13, "5-20 minutos": 10, "Más de 2 horas": 3}, "STGO": {"46 minutos-1 hora": 18, "1-2 horas": 10, "31-45 minutos": 9, "21-30 minutos": 8, "5-20 minutos": 5, "Más de 2 horas": 2}, "VINA": {"5-20 minutos": 5, "21-30 minutos": 5, "31-45 minutos": 5, "1-2 horas": 4, "Más de 2 horas": 1, "46 minutos-1 hora": 1}}, "canal": {"UAI": {"Instagram": 50, "Correo electónico": 21, "Página web": 1, "Ninguna": 1}, "STGO": {"Instagram": 35, "Correo electónico": 16, "Ninguna": 1}, "VINA": {"Instagram": 15, "Correo electónico": 5, "Página web": 1}}, "ia_uso": {"UAI": {"Sí, ocasionalmente": 49, "Sí, con frecuencia": 20, "Solo una o dos veces": 4}, "STGO": {"Sí, ocasionalmente": 33, "Sí, con frecuencia": 16, "Solo una o dos veces": 3}, "VINA": {"Sí, ocasionalmente": 16, "Sí, con frecuencia": 4, "Solo una o dos veces": 1}}, "ia_fines": {"UAI": {"Para estudiar o hacer tareas escolares": 36, "Para proyectos extracurriculares (emprendimiento, creación de contenido, investigación, entre otros)": 16, "Para trabajo personal (escritura, diseño, organización)": 15, "Para entretenimiento (juegos, generación de imágenes, música, entre otros)": 6}, "STGO": {"Para estudiar o hacer tareas escolares": 25, "Para proyectos extracurriculares (emprendimiento, creación de contenido, investigación, entre otros)": 12, "Para trabajo personal (escritura, diseño, organización)": 11, "Para entretenimiento (juegos, generación de imágenes, música, entre otros)": 4}, "VINA": {"Para estudiar o hacer tareas escolares": 11, "Para trabajo personal (escritura, diseño, organización)": 4, "Para proyectos extracurriculares (emprendimiento, creación de contenido, investigación, entre otros)": 4, "Para entretenimiento (juegos, generación de imágenes, música, entre otros)": 2}}, "abp": {"UAI": {"No": 52, "Si": 21}, "STGO": {"No": 39, "Si": 13}, "VINA": {"No": 13, "Si": 8}}, "intl_interes": {"UAI": {"Sí": 68, "No": 5}, "STGO": {"Sí": 49, "No": 3}, "VINA": {"Sí": 19, "No": 2}}, "tiempo_uni": {"UAI": {"Actividades deportivas (selecciones, clases, gimnasio)": 45, "Talleres co-curriculares (Excel, pintura, ajedrez, fotografía, danza, etc.)": 9, "Actividades académicas (ayudantías, tutorías, investigación, etc.)": 9, "Actividades de acción social y voluntariado": 6, "Organizaciones estudiantiles (representantes estudiantiles y grupos de interés)": 3, "Actividades culturales (tocatas, musicales, festivales, intervenciones artísticas, etc.)": 1}, "STGO": {"Actividades deportivas (selecciones, clases, gimnasio)": 34, "Talleres co-curriculares (Excel, pintura, ajedrez, fotografía, danza, etc.)": 6, "Actividades de acción social y voluntariado": 5, "Actividades académicas (ayudantías, tutorías, investigación, etc.)": 4, "Organizaciones estudiantiles (representantes estudiantiles y grupos de interés)": 2, "Actividades culturales (tocatas, musicales, festivales, intervenciones artísticas, etc.)": 1}, "VINA": {"Actividades deportivas (selecciones, clases, gimnasio)": 11, "Actividades académicas (ayudantías, tutorías, investigación, etc.)": 5, "Talleres co-curriculares (Excel, pintura, ajedrez, fotografía, danza, etc.)": 3, "Actividades de acción social y voluntariado": 1, "Organizaciones estudiantiles (representantes estudiantiles y grupos de interés)": 1}}, "experiencia_ideal": {"UAI": {"Que me entregue herramientas para ser un destacado profesional.": 34, "Que me permita impulsar emprendimientos e ideas innovadoras.": 31, "Que me haga sentir parte de una comunidad y grupo de pares.": 4, "Que sea simple y me lleve a obtener un título profesional.": 2, "Que me oriente para encontrar mi vocación y futura carrera.": 2}, "STGO": {"Que me permita impulsar emprendimientos e ideas innovadoras.": 23, "Que me entregue herramientas para ser un destacado profesional.": 22, "Que me haga sentir parte de una comunidad y grupo de pares.": 3, "Que sea simple y me lleve a obtener un título profesional.": 2, "Que me oriente para encontrar mi vocación y futura carrera.": 2}, "VINA": {"Que me entregue herramientas para ser un destacado profesional.": 12, "Que me permita impulsar emprendimientos e ideas innovadoras.": 8, "Que me haga sentir parte de una comunidad y grupo de pares.": 1}}, "valoras": {"UAI": {"Poder acceder a una formación académica de prestigio y de excelencia.": 26, "Desarrollar mi creatividad y habilidades de emprendimiento.": 20, "Poder integrarme a una comunidad universitaria y grupos de participación estudiantil.": 12, "Conocerme mejor a mí mismo, mis talentos e intereses.": 9, "El estatus e independencia que me dará en un futuro cercano.": 6}, "STGO": {"Poder acceder a una formación académica de prestigio y de excelencia.": 19, "Desarrollar mi creatividad y habilidades de emprendimiento.": 17, "Poder integrarme a una comunidad universitaria y grupos de participación estudiantil.": 8, "Conocerme mejor a mí mismo, mis talentos e intereses.": 5, "El estatus e independencia que me dará en un futuro cercano.": 3}, "VINA": {"Poder acceder a una formación académica de prestigio y de excelencia.": 7, "Conocerme mejor a mí mismo, mis talentos e intereses.": 4, "Poder integrarme a una comunidad universitaria y grupos de participación estudiantil.": 4, "El estatus e independencia que me dará en un futuro cercano.": 3, "Desarrollar mi creatividad y habilidades de emprendimiento.": 3}}, "lema": {"UAI": {"\"Formando los líderes profesionales del mañana\"": 40, "\"Camino al éxito profesional\"": 13, "\"Una comunidad para crecer\"": 10, "\"La universidad del emprendimiento\"": 8, "\"Encuentra tu vocación y tu futuro profesional\"": 2}, "STGO": {"\"Formando los líderes profesionales del mañana\"": 28, "\"La universidad del emprendimiento\"": 8, "\"Una comunidad para crecer\"": 7, "\"Camino al éxito profesional\"": 7, "\"Encuentra tu vocación y tu futuro profesional\"": 2}, "VINA": {"\"Formando los líderes profesionales del mañana\"": 12, "\"Camino al éxito profesional\"": 6, "\"Una comunidad para crecer\"": 3}}, "prestigio": {"UAI": {"Fomentar la innovación, creatividad y espíritu emprendedor.": 30, "Acompañar al estudiante en la definición de su vocación y futuro.": 15, "Asegurar una eficiente empleabilidad de sus graduados.": 11, "Mantener un alto estándar académico y de exigencia.": 9, "Generar identidad, sentido de comunidad y trabajo colaborativo.": 8}, "STGO": {"Fomentar la innovación, creatividad y espíritu emprendedor.": 20, "Acompañar al estudiante en la definición de su vocación y futuro.": 11, "Asegurar una eficiente empleabilidad de sus graduados.": 10, "Mantener un alto estándar académico y de exigencia.": 6, "Generar identidad, sentido de comunidad y trabajo colaborativo.": 5}, "VINA": {"Fomentar la innovación, creatividad y espíritu emprendedor.": 10, "Acompañar al estudiante en la definición de su vocación y futuro.": 4, "Generar identidad, sentido de comunidad y trabajo colaborativo.": 3, "Mantener un alto estándar académico y de exigencia.": 3, "Asegurar una eficiente empleabilidad de sus graduados.": 1}}, "expectativas": {"UAI": {"Que entregue más herramientas e información sobre el mundo profesional": 38, "Que acompañe mejor la elección de especialización profesional de los estudiantes.": 16, "Mayor acceso y apoyo a emprendimientos estudiantiles.": 11, "Más espacios e instancias para el trabajo en equipo y colaborativo.": 5, "Servicios más rápidos y efectivos en los procesos académicos.": 3}, "STGO": {"Que entregue más herramientas e información sobre el mundo profesional": 28, "Que acompañe mejor la elección de especialización profesional de los estudiantes.": 10, "Mayor acceso y apoyo a emprendimientos estudiantiles.": 8, "Más espacios e instancias para el trabajo en equipo y colaborativo.": 4, "Servicios más rápidos y efectivos en los procesos académicos.": 2}, "VINA": {"Que entregue más herramientas e información sobre el mundo profesional": 10, "Que acompañe mejor la elección de especialización profesional de los estudiantes.": 6, "Mayor acceso y apoyo a emprendimientos estudiantiles.": 3, "Más espacios e instancias para el trabajo en equipo y colaborativo.": 1, "Servicios más rápidos y efectivos en los procesos académicos.": 1}}, "aprendizaje": {"UAI": {"Aprenderé alternando las tres opciones anteriores": 65, "Los docentes me enseñarán": 6, "Yo estudiaré": 2}, "STGO": {"Aprenderé alternando las tres opciones anteriores": 46, "Los docentes me enseñarán": 4, "Yo estudiaré": 2}, "VINA": {"Aprenderé alternando las tres opciones anteriores": 19, "Los docentes me enseñarán": 2}}, "pie": {"UAI": {"No": 54, "Si": 17, "No quiero entregar esta información": 2}, "STGO": {"No": 40, "Si": 10, "No quiero entregar esta información": 2}, "VINA": {"No": 14, "Si": 7}}, "deportista_nacional": {"UAI": {"No": 68, "Sí, con certificado": 3, "Sí, pero sin certificado actualizado": 2}, "STGO": {"No": 47, "Sí, con certificado": 3, "Sí, pero sin certificado actualizado": 2}, "VINA": {"No": 21}}, "plataformas_virtuales": {"UAI": {"Descarga de contenido y actividades en líneas (como cuestionarios o test)": 57, "Nunca he interactuado con plataformas académicas": 9, "Solo descarga de contenido": 6, "Uso de classrooms": 1}, "STGO": {"Descarga de contenido y actividades en líneas (como cuestionarios o test)": 41, "Nunca he interactuado con plataformas académicas": 6, "Solo descarga de contenido": 4, "Uso de classrooms": 1}, "VINA": {"Descarga de contenido y actividades en líneas (como cuestionarios o test)": 16, "Nunca he interactuado con plataformas académicas": 3, "Solo descarga de contenido": 2}}, "prep_paes": {"UAI": {"Preuniversitario": 53, "Me preparé por mi cuenta": 10, "Admisión especial / No rindió": 4, "No me preparé": 3, "Clases particulares": 3}, "STGO": {"Preuniversitario": 41, "No me preparé": 3, "Clases particulares": 3, "Me preparé por mi cuenta": 3, "Admisión especial / No rindió": 2}, "VINA": {"Preuniversitario": 12, "Me preparé por mi cuenta": 7, "Admisión especial / No rindió": 2}}, "discapacidad": {"UAI": {"Sin discapacidad": 64, "Discapacidad visual": 3, "TDAH / Déficit atencional": 3, "Prefiere no informar": 2, "Discapacidad motora / física": 1}, "STGO": {"Sin discapacidad": 43, "Discapacidad visual": 3, "TDAH / Déficit atencional": 3, "Prefiere no informar": 2, "Discapacidad motora / física": 1}, "VINA": {"Sin discapacidad": 21}}, "acompanamiento": {"UAI": {"Hábitos de estudio": 22, "Acompañamiento disciplinar (repasos)": 22, "Decisiones curriculares": 15, "Sociabilizar / hacer amigos": 6, "No necesitaré acompañamiento": 5, "Bienestar y salud mental": 2, "Otros / Combinaciones": 1}, "STGO": {"Hábitos de estudio": 16, "Acompañamiento disciplinar (repasos)": 14, "Decisiones curriculares": 11, "Sociabilizar / hacer amigos": 5, "No necesitaré acompañamiento": 4, "Bienestar y salud mental": 1, "Otros / Combinaciones": 1}, "VINA": {"Acompañamiento disciplinar (repasos)": 8, "Hábitos de estudio": 6, "Decisiones curriculares": 4, "Bienestar y salud mental": 1, "Sociabilizar / hacer amigos": 1, "No necesitaré acompañamiento": 1}}, "ia_herramienta": {"UAI": {"ChatGPT": 48, "Claude (Anthropic)": 13, "Gemini (Google)": 11, "Copilot (Microsoft)": 1}, "STGO": {"ChatGPT": 33, "Claude (Anthropic)": 12, "Gemini (Google)": 6, "Copilot (Microsoft)": 1}, "VINA": {"ChatGPT": 15, "Gemini (Google)": 5, "Claude (Anthropic)": 1}}, "ia_proposito": {"UAI": {"Planificación / organización": 33, "Textos académicos / tareas": 15, "Contenido creativo": 8, "Código / ayuda técnica": 5, "Ninguno / nunca usó prompts": 5, "Otros": 4, "Imágenes / diseño": 2}, "STGO": {"Planificación / organización": 24, "Contenido creativo": 8, "Textos académicos / tareas": 8, "Código / ayuda técnica": 5, "Ninguno / nunca usó prompts": 3, "Otros": 2, "Imágenes / diseño": 1}, "VINA": {"Planificación / organización": 9, "Textos académicos / tareas": 7, "Otros": 2, "Ninguno / nunca usó prompts": 2, "Imágenes / diseño": 1}}, "ia_prompt": {"UAI": {"Moderadamente detallado (indico el tema principal y algunas instrucciones)": 36, "Muy detallado (incluyo contexto, restricciones, formato de salida, ejemplos)": 19, "Poco detallado (solo escribo lo que quiero sin mucho contexto)": 14, "Nunca he usado prompts específicos": 4}, "STGO": {"Moderadamente detallado (indico el tema principal y algunas instrucciones)": 21, "Muy detallado (incluyo contexto, restricciones, formato de salida, ejemplos)": 17, "Poco detallado (solo escribo lo que quiero sin mucho contexto)": 12, "Nunca he usado prompts específicos": 2}, "VINA": {"Moderadamente detallado (indico el tema principal y algunas instrucciones)": 15, "Muy detallado (incluyo contexto, restricciones, formato de salida, ejemplos)": 2, "Poco detallado (solo escribo lo que quiero sin mucho contexto)": 2, "Nunca he usado prompts específicos": 2}}, "situacion_educativa": {"UAI": {"Estuvo en 4° medio": 25, "Estaba en otra universidad": 13, "Congeló estudios universitarios": 12, "Se preparó para la PAES (preuniversitario)": 11, "No estudió": 6, "Otra situación": 5, "Trabajó": 1}, "STGO": {"Estuvo en 4° medio": 16, "Estaba en otra universidad": 11, "Congeló estudios universitarios": 10, "Se preparó para la PAES (preuniversitario)": 9, "No estudió": 4, "Otra situación": 2}, "VINA": {"Estuvo en 4° medio": 9, "Otra situación": 3, "Estaba en otra universidad": 2, "No estudió": 2, "Se preparó para la PAES (preuniversitario)": 2, "Congeló estudios universitarios": 2, "Trabajó": 1}}, "programa": {"UAI": {"INGENIERÍA COMERCIAL": 34, "INGENIERÍA CIVIL - PLAN COMÚN": 17, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 9, "PSICOLOGÍA": 6, "DERECHO": 5, "INGENIERÍA CIVIL INDUSTRIAL": 1, "CARRERA DE DOBLE TÍTULO INGENIERÍA COMERCIAL Y SOCIOLOGÍA": 1}, "STGO": {"INGENIERÍA COMERCIAL": 27, "INGENIERÍA CIVIL - PLAN COMÚN": 10, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 7, "DERECHO": 4, "PSICOLOGÍA": 3, "CARRERA DE DOBLE TÍTULO INGENIERÍA COMERCIAL Y SOCIOLOGÍA": 1}, "VINA": {"INGENIERÍA COMERCIAL": 7, "INGENIERÍA CIVIL - PLAN COMÚN": 7, "PSICOLOGÍA": 3, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 2, "INGENIERÍA CIVIL INDUSTRIAL": 1, "DERECHO": 1}}, "programas_por_sede": {"STGO": {"INGENIERÍA COMERCIAL": 27, "INGENIERÍA CIVIL - PLAN COMÚN": 10, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 7, "DERECHO": 4, "PSICOLOGÍA": 3, "CARRERA DE DOBLE TÍTULO INGENIERÍA COMERCIAL Y SOCIOLOGÍA": 1}, "VINA": {"INGENIERÍA COMERCIAL": 7, "INGENIERÍA CIVIL - PLAN COMÚN": 7, "PSICOLOGÍA": 3, "LICENCIATURA EN COMUNICACIÓN SOCIAL - PLAN COMÚN": 2, "INGENIERÍA CIVIL INDUSTRIAL": 1, "DERECHO": 1}}, "intl_init": {"UAI": {"Intercambio académico semestral": 57, "Programas cortos (10-14 días)": 33, "Actividades en el campus": 21, "Intercambio en investigación": 17, "Agrupaciones estudiantiles": 14, "Otras opciones": 3}, "STGO": {"Intercambio académico semestral": 40, "Programas cortos (10-14 días)": 23, "Intercambio en investigación": 12, "Actividades en el campus": 11, "Agrupaciones estudiantiles": 8, "Otras opciones": 3}, "VINA": {"Intercambio académico semestral": 17, "Actividades en el campus": 10, "Programas cortos (10-14 días)": 10, "Agrupaciones estudiantiles": 6, "Intercambio en investigación": 5}}, "intl_media": {"UAI": {"Maneja otro idioma": 33, "Viaje de estudio": 30, "Ninguna experiencia": 20, "Actividades deportivas/religiosas/ayuda social": 19, "Intercambio escolar internacional": 7, "Vivió en el extranjero": 6, "Bachillerato internacional": 4, "Otras": 1}, "STGO": {"Maneja otro idioma": 26, "Viaje de estudio": 23, "Actividades deportivas/religiosas/ayuda social": 14, "Ninguna experiencia": 14, "Intercambio escolar internacional": 6, "Vivió en el extranjero": 4, "Bachillerato internacional": 3}, "VINA": {"Viaje de estudio": 7, "Maneja otro idioma": 7, "Ninguna experiencia": 6, "Actividades deportivas/religiosas/ayuda social": 5, "Vivió en el extranjero": 2, "Otras": 1, "Intercambio escolar internacional": 1, "Bachillerato internacional": 1}}, "salud_mental_pct": {"UAI": 24.7, "STGO": 21.2, "VINA": 33.3}, "prep_acad_promedio": {"UAI": 5.97, "STGO": 6.04, "VINA": 5.81}, "prep_acad_levels": {"UAI": {"alto_pct": 67.1, "bajo_pct": 0.0, "alto_n": 49, "bajo_n": 0}, "STGO": {"alto_pct": 71.2, "bajo_pct": 0.0, "alto_n": 37, "bajo_n": 0}, "VINA": {"alto_pct": 57.1, "bajo_pct": 0.0, "alto_n": 12, "bajo_n": 0}}, "preocupaciones_top3": {"UAI": {"Estar lejos de la familia": 43.8, "Sociabilizar / hacer amigos": 72.6, "Gestionar tiempos": 50.7, "Aprender contenidos": 68.5, "Hábitos saludables": 69.9, "Salud mental académica": 50.7, "Decisiones curriculares": 56.2}, "STGO": {"Estar lejos de la familia": 42.3, "Sociabilizar / hacer amigos": 71.2, "Gestionar tiempos": 42.3, "Aprender contenidos": 65.4, "Hábitos saludables": 65.4, "Salud mental académica": 46.2, "Decisiones curriculares": 48.1}, "VINA": {"Estar lejos de la familia": 47.6, "Sociabilizar / hacer amigos": 76.2, "Gestionar tiempos": 71.4, "Aprender contenidos": 76.2, "Hábitos saludables": 81.0, "Salud mental académica": 61.9, "Decisiones curriculares": 76.2}}, "habitos": {"UAI": {"Org. tiempo influye": 98.6, "Usa método organización": 76.7, "Prioriza actividades": 93.2, "Planifica anticipadamente": 87.7, "Una tarea a la vez": 75.3, "Considera descanso": 74.0}, "STGO": {"Org. tiempo influye": 98.1, "Usa método organización": 73.1, "Prioriza actividades": 90.4, "Planifica anticipadamente": 84.6, "Una tarea a la vez": 78.8, "Considera descanso": 73.1}, "VINA": {"Org. tiempo influye": 100.0, "Usa método organización": 85.7, "Prioriza actividades": 100.0, "Planifica anticipadamente": 95.2, "Una tarea a la vez": 66.7, "Considera descanso": 76.2}}, "autopercepcion": {"UAI": {"Pido ayuda": 84.9, "Confío en mí": 83.6, "Persevero": 89.0, "Reflexiono al decidir": 89.0, "Seguridad": 67.1, "Reflexiono ante errores": 80.8, "Uso varias fuentes": 84.9, "Reconozco errores": 93.2, "Divido problemas": 54.8}, "STGO": {"Pido ayuda": 82.7, "Confío en mí": 82.7, "Persevero": 84.6, "Reflexiono al decidir": 86.5, "Seguridad": 69.2, "Reflexiono ante errores": 76.9, "Uso varias fuentes": 82.7, "Reconozco errores": 90.4, "Divido problemas": 48.1}, "VINA": {"Pido ayuda": 90.5, "Confío en mí": 85.7, "Persevero": 100.0, "Reflexiono al decidir": 95.2, "Seguridad": 61.9, "Reflexiono ante errores": 90.5, "Uso varias fuentes": 90.5, "Reconozco errores": 100.0, "Divido problemas": 71.4}}, "pie_pct": {"UAI": 23.3, "STGO": 19.2, "VINA": 33.3}, "deportista_pct": {"UAI": 6.8, "STGO": 9.6, "VINA": 0.0}, "trayectoria_previa_pct": {"UAI": 34.2, "STGO": 40.4, "VINA": 19.0}, "_totals": {"UAI": 73, "STGO": 52, "VINA": 21}, "_programas_count": {"UAI": 7, "STGO": 6, "VINA": 6}};
+
+// Periodo y sede actuales (mutables)
+let CURRENT_PERIODO = 'P1'; // 'P1' = 2026/1, 'P2' = 2026/2 — ambos con desagregación por sede
+let CURRENT_SEDE = 'UAI';
+
+// Helper: retorna el objeto de datos (DB_P1 o DB_P2) según el periodo activo
+function getDB() { return (CURRENT_PERIODO === 'P2') ? DB_P2 : DB_P1; }
+
+const N = DB_P1._totals; // totales de 2026/1 (compatibilidad con usos legacy)
+const PROG_COUNT = DB_P1._programas_count;
+
+// Helper para obtener distribución de la variable según periodo/sede activos
+function D(key) {
+  const db = getDB();
+  const v = db[key];
+  if (!v) return {};
+  return v[CURRENT_SEDE] || {};
+}
+
+// =====================================================
+// PALETA Y SETUP CHART.JS
+// =====================================================
+const COLORS = {
+  teal_deep: '#0a3a3f', teal_mid: '#1d6068', teal_light: '#4ba3a8',
+  teal_pale: '#b8dde0', warm: '#c97f4a', rose: '#b85470',
+  gold: '#c8a256', ink_fade: '#888'
+};
+const PALETTE = ['#1d6068', '#4ba3a8', '#c97f4a', '#c8a256', '#b85470', '#b8dde0', '#0a3a3f', '#7a9999'];
+
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#555';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.padding = 14;
+Chart.defaults.plugins.legend.labels.font = { size: 11, weight: '500' };
+
+// =====================================================
+// HELPERS
+// =====================================================
+function shorten(s, n=40) { s = String(s); return s.length > n ? s.slice(0, n-1) + '…' : s; }
+function obj2arr(obj) { return [Object.keys(obj || {}), Object.values(obj || {})]; }
+function pct(val, total) { return total > 0 ? ((val/total)*100).toFixed(1) : '0.0'; }
+function fmt(n) { return Number(n).toLocaleString('es-CL'); }
+function fmtPct(p) { return p.toFixed(1).replace('.', ',') + '%'; }
+
+// Total dinámico según periodo/sede activos
+function getTotal() {
+  return getDB()._totals[CURRENT_SEDE];
+}
+
+// =====================================================
+// REGISTRY DE CHARTS Y RENDERIZACIÓN SEGURA
+// =====================================================
+const CHARTS = {};
+function makeChart(id, config) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return null;
+  // Destruir cualquier instancia previa
+  if (CHARTS[id]) { try { CHARTS[id].destroy(); } catch(e){} CHARTS[id] = null; }
+  if (typeof Chart !== 'undefined' && Chart.getChart) {
+    const existing = Chart.getChart(canvas);
+    if (existing) { try { existing.destroy(); } catch(e){} }
+  }
+  try {
+    const chart = new Chart(canvas, config);
+    CHARTS[id] = chart;
+    return chart;
+  } catch(e) {
+    console.error('Error creando chart "'+id+'":', e && e.message);
+    return null;
+  }
+}
+
+// =====================================================
+// OPCIONES BASE DE CHART
+// =====================================================
+function defaultTooltipLabel(ctx) {
+  const total = getTotal();
+  let v;
+  if (ctx.chart.config.type === 'doughnut' || ctx.chart.config.type === 'pie') {
+    v = ctx.parsed;
+    return `${ctx.label}: ${v} (${pct(v, total)}%)`;
+  }
+  v = (ctx.chart.options.indexAxis === 'y') ? ctx.parsed.x : ctx.parsed.y;
+  return `${v} estudiantes (${pct(v, total)}%)`;
+}
+
+function baseOptions(extra = {}) {
+  const base = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#0a3a3f',
+        padding: 12,
+        cornerRadius: 0,
+        titleFont: { weight: '600' },
+        bodyFont: { size: 12 },
+        callbacks: { label: defaultTooltipLabel }
+      }
+    }
+  };
+  if (extra.plugins) {
+    const mergedPlugins = { ...base.plugins };
+    for (const k of Object.keys(extra.plugins)) {
+      if (k === 'tooltip' && extra.plugins.tooltip) {
+        mergedPlugins.tooltip = {
+          ...base.plugins.tooltip,
+          ...extra.plugins.tooltip,
+          callbacks: {
+            ...(base.plugins.tooltip.callbacks || {}),
+            ...(extra.plugins.tooltip.callbacks || {})
+          }
+        };
+      } else {
+        mergedPlugins[k] = extra.plugins[k];
+      }
+    }
+    return { ...base, ...extra, plugins: mergedPlugins };
+  }
+  return { ...base, ...extra };
+}
+
+// Helper: ordenar dict por valor descendente y limitar a top N
+function topN(obj, n=10) {
+  const entries = Object.entries(obj || {}).sort((a,b) => b[1]-a[1]).slice(0, n);
+  return Object.fromEntries(entries);
+}
+
+// =====================================================
+// renderAll(): redibuja TODAS las gráficas
+// =====================================================
+function renderAll() {
+  const total = getTotal();
+
+  // 1. Programas (TODOS los programas de la sede)
+  {
+    const data = D('programa');
+    // Ordenar descendente por valor
+    const sorted = Object.entries(data).sort((a,b) => b[1]-a[1]);
+    const labels = sorted.map(e => e[0]);
+    const vals = sorted.map(e => e[1]);
+    makeChart('ch-programas', {
+      type: 'bar',
+      data: {
+        labels: labels.map(l => shorten(l, 42)),
+        datasets: [{ data: vals, backgroundColor: COLORS.teal_mid, borderRadius: 2, barThickness: 14 }]
+      },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: {
+          x: { grid: { color: '#f0eee8' }, ticks: { color: '#888' } },
+          y: { grid: { display: false }, ticks: { font: { size: 10 } } }
+        }
+      })
+    });
+  }
+
+  // 2. Programas por sede (comparativo Santiago vs Viña, según el periodo activo)
+  {
+    const db = getDB();
+    const stgo = db.programas_por_sede.STGO;
+    const vina = db.programas_por_sede.VINA;
+    const totalPeriodo = db._totals.UAI;
+    const allProg = Array.from(new Set([...Object.keys(stgo), ...Object.keys(vina)]));
+    // Ordenar por total descendente
+    allProg.sort((a,b) => ((stgo[b]||0)+(vina[b]||0)) - ((stgo[a]||0)+(vina[a]||0)));
+    const top = allProg.slice(0, 12);
+    makeChart('ch-prog-sede', {
+      type: 'bar',
+      data: {
+        labels: top.map(l => shorten(l, 30)),
+        datasets: [
+          { label: 'Santiago — Peñalolén', data: top.map(p => stgo[p] || 0), backgroundColor: COLORS.teal_mid, borderRadius: 2 },
+          { label: 'Viña del Mar', data: top.map(p => vina[p] || 0), backgroundColor: COLORS.warm, borderRadius: 2 }
+        ]
+      },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: {
+          x: { stacked: true, grid: { color: '#f0eee8' } },
+          y: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } }
+        },
+        plugins: {
+          legend: { display: true, position: 'bottom' },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.x} estudiantes (${pct(ctx.parsed.x, totalPeriodo)}% del total)` } }
+        }
+      })
+    });
+  }
+
+  // 4. Establecimiento (donut)
+  {
+    const data = D('establecimiento');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-establecimiento', {
+      type: 'doughnut',
+      data: { labels: labels.map(l => shorten(l, 28)), datasets: [{ data: vals, backgroundColor: PALETTE, borderColor: '#fff', borderWidth: 2 }] },
+      options: baseOptions({
+        cutout: '65%',
+        plugins: {
+          legend: { display: true, position: 'right', labels: { font: { size: 11 } } },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed} (${pct(ctx.parsed, total)}%)` } }
+        }
+      })
+    });
+  }
+
+  // 5. Financiamiento
+  {
+    const data = D('financiamiento');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-financiamiento', {
+      type: 'bar',
+      data: {
+        labels: labels.map(l => shorten(l, 32)),
+        datasets: [{ data: vals, backgroundColor: COLORS.teal_mid, borderRadius: 2, barThickness: 18 }]
+      },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+      })
+    });
+  }
+
+  // 6. Ingreso (orden lógico)
+  {
+    const order = ['De $0 a $148.930', 'De $148.930 a $284.709', 'De $284.709 a $792.143', 'De $792.134 y más'];
+    const src = D('ingreso');
+    const labels = order.filter(k => src[k] !== undefined);
+    const vals = labels.map(k => src[k]);
+    makeChart('ch-ingreso', {
+      type: 'bar',
+      data: { labels, datasets: [{ data: vals, backgroundColor: [COLORS.rose, COLORS.warm, COLORS.gold, COLORS.teal_light], borderRadius: 2 }] },
+      options: baseOptions({
+        scales: { y: { grid: { color: '#f0eee8' } }, x: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      })
+    });
+  }
+
+  // 7. Edu madre
+  {
+    const data = D('edu_madre');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-edu-madre', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 30)), datasets: [{ data: vals, backgroundColor: COLORS.rose, borderRadius: 2, barThickness: 22 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      })
+    });
+  }
+
+  // 8. Edu padre
+  {
+    const data = D('edu_padre');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-edu-padre', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 30)), datasets: [{ data: vals, backgroundColor: COLORS.teal_mid, borderRadius: 2, barThickness: 22 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      })
+    });
+  }
+
+  // 9. Vive con (donut)
+  {
+    const data = D('vive_con');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-vive', {
+      type: 'doughnut',
+      data: { labels: labels.map(l => shorten(l, 28)), datasets: [{ data: vals, backgroundColor: PALETTE, borderColor: '#fff', borderWidth: 2 }] },
+      options: baseOptions({
+        cutout: '60%',
+        plugins: {
+          legend: { display: true, position: 'right', labels: { font: { size: 11 } } },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed} (${pct(ctx.parsed, total)}%)` } }
+        }
+      })
+    });
+  }
+
+  // 10. Llegada
+  {
+    const data = D('llegada');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-llegada', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 28)), datasets: [{ data: vals, backgroundColor: COLORS.gold, borderRadius: 2, barThickness: 20 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+      })
+    });
+  }
+
+  // 11. Demora (orden lógico)
+  {
+    const order = ['5-20 minutos', '21-30 minutos', '31-45 minutos', '46 minutos-1 hora', '1-2 horas', 'Más de 2 horas'];
+    const src = D('demora');
+    const labels = order.filter(k => src[k] !== undefined);
+    const vals = labels.map(k => src[k]);
+    makeChart('ch-demora', {
+      type: 'bar',
+      data: { labels, datasets: [{ data: vals, backgroundColor: COLORS.teal_light, borderRadius: 2 }] },
+      options: baseOptions({
+        scales: { y: { grid: { color: '#f0eee8' } }, x: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+      })
+    });
+  }
+
+  // 12. Prep académica (escala 1-7)
+  {
+    const order = ['1','2','3','4','5','6','7'];
+    const src = D('prep_academica');
+    const labels = order.filter(k => src[k] !== undefined);
+    const vals = labels.map(k => src[k]);
+    const colors = labels.map(l => parseInt(l) >= 6 ? COLORS.teal_mid : (parseInt(l) <= 3 ? COLORS.rose : COLORS.gold));
+    makeChart('ch-prep-academica', {
+      type: 'bar',
+      data: { labels, datasets: [{ data: vals, backgroundColor: colors, borderRadius: 2 }] },
+      options: baseOptions({
+        scales: { y: { grid: { color: '#f0eee8' } }, x: { grid: { display: false } } }
+      })
+    });
+  }
+
+  // 13. PAES
+  {
+    const data = D('prep_paes');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-prep-paes', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 28)), datasets: [{ data: vals, backgroundColor: COLORS.warm, borderRadius: 2, barThickness: 22 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+      })
+    });
+  }
+
+  // 14. Factor carrera
+  {
+    const data = D('factor_carrera');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-factor-carrera', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 45)), datasets: [{ data: vals, backgroundColor: COLORS.teal_mid, borderRadius: 2, barThickness: 22 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+      })
+    });
+  }
+
+  // 15. Salud mental (donut)
+  {
+    const data = D('salud_mental');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-salud-mental', {
+      type: 'doughnut',
+      data: { labels, datasets: [{ data: vals, backgroundColor: [COLORS.teal_mid, COLORS.rose, COLORS.gold], borderColor: '#fff', borderWidth: 2 }] },
+      options: baseOptions({
+        cutout: '65%',
+        plugins: {
+          legend: { display: true, position: 'bottom' },
+          tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed} (${pct(ctx.parsed, total)}%)` } }
+        }
+      })
+    });
+  }
+
+  // 16. Discapacidad (bar horizontal — solo casos con discapacidad declarada)
+  {
+    const data = D('discapacidad');
+    const sin = data['Sin discapacidad'] || 0;
+    const noInf = data['Prefiere no informar'] || 0;
+    const declaradas = Object.entries(data)
+      .filter(([k]) => k !== 'Sin discapacidad' && k !== 'Prefiere no informar')
+      .sort((a,b) => b[1] - a[1]);
+    const totalDecl = declaradas.reduce((s, e) => s + e[1], 0);
+    const totalSede = total;
+    makeChart('ch-discapacidad', {
+      type: 'bar',
+      data: {
+        labels: declaradas.map(e => e[0]),
+        datasets: [{
+          data: declaradas.map(e => e[1]),
+          backgroundColor: COLORS.warm,
+          borderRadius: 2,
+          barThickness: 18
+        }]
+      },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: {
+          x: { grid: { color: '#f0eee8' }, ticks: { stepSize: 5 } },
+          y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.parsed.x} estudiantes (${pct(ctx.parsed.x, totalSede)}% del total · ${pct(ctx.parsed.x, totalDecl)}% de los casos declarados)`
+            }
+          }
+        }
+      })
+    });
+  }
+
+  // 17. Preocupaciones (radar) - % top 3 (rank 1-3)
+  {
+    const src = D('preocupaciones_top3');
+    const [labels, vals] = obj2arr(src);
+    makeChart('ch-preocupaciones', {
+      type: 'radar',
+      data: {
+        labels,
+        datasets: [{
+          label: '% que la pone en su top 3 más preocupante',
+          data: vals,
+          backgroundColor: 'rgba(29,96,104,0.15)',
+          borderColor: COLORS.teal_mid,
+          pointBackgroundColor: COLORS.teal_mid,
+          borderWidth: 2,
+          pointRadius: 4
+        }]
+      },
+      options: baseOptions({
+        scales: {
+          r: { min: 0, max: 80, grid: { color: '#e5e3dd' }, angleLines: { color: '#e5e3dd' }, ticks: { display: false }, pointLabels: { font: { size: 11, weight: '500' } } }
+        },
+        plugins: {
+          tooltip: { callbacks: { label: (ctx) => `${ctx.parsed.r.toFixed(1)}% lo coloca en su top 3 de preocupaciones` } }
+        }
+      })
+    });
+  }
+
+  // 18. Acompañamiento
+  {
+    const data = D('acompanamiento');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-acompanamiento', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 50)), datasets: [{ data: vals, backgroundColor: [COLORS.teal_mid, COLORS.warm, COLORS.gold, COLORS.teal_light, COLORS.rose, COLORS.teal_pale, COLORS.ink_fade], borderRadius: 2, barThickness: 22 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+      })
+    });
+  }
+
+  // 19. IA uso (donut)
+  {
+    const data = D('ia_uso');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-ia-uso', {
+      type: 'doughnut',
+      data: { labels, datasets: [{ data: vals, backgroundColor: [COLORS.teal_mid, COLORS.teal_light, COLORS.gold, COLORS.rose], borderColor: '#fff', borderWidth: 2 }] },
+      options: baseOptions({ cutout: '60%', plugins: { legend: { display: true, position: 'bottom' }, tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed} (${pct(ctx.parsed, total)}%)` } } } })
+    });
+  }
+
+  // 20. IA herramienta (escala lineal — categorías ya consolidadas)
+  {
+    const data = D('ia_herramienta');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-ia-herramienta', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 30)), datasets: [{ data: vals, backgroundColor: COLORS.teal_mid, borderRadius: 2, barThickness: 22 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+      })
+    });
+  }
+
+  // 21. IA fines
+  {
+    const data = D('ia_fines');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-ia-fines', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 40)), datasets: [{ data: vals, backgroundColor: COLORS.warm, borderRadius: 2 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      })
+    });
+  }
+
+  // 22. IA prompt
+  {
+    const data = D('ia_prompt');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-ia-prompt', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 40)), datasets: [{ data: vals, backgroundColor: COLORS.gold, borderRadius: 2 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      })
+    });
+  }
+
+  // 23. Experiencia ideal
+  {
+    const data = D('experiencia_ideal');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-experiencia', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 40)), datasets: [{ data: vals, backgroundColor: COLORS.teal_mid, borderRadius: 2 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      })
+    });
+  }
+
+  // 24. Valoras
+  {
+    const data = D('valoras');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-valoras', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 40)), datasets: [{ data: vals, backgroundColor: COLORS.warm, borderRadius: 2 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      })
+    });
+  }
+
+  // 25. Lema
+  {
+    const data = D('lema');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-lema', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l.replace(/"/g, ''), 40)), datasets: [{ data: vals, backgroundColor: COLORS.rose, borderRadius: 2 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      })
+    });
+  }
+
+  // 26. Prestigio
+  {
+    const data = D('prestigio');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-prestigio', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 40)), datasets: [{ data: vals, backgroundColor: COLORS.gold, borderRadius: 2 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      })
+    });
+  }
+
+  // 27. Expectativas
+  {
+    const data = D('expectativas');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-expectativas', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 50)), datasets: [{ data: vals, backgroundColor: COLORS.teal_light, borderRadius: 2 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+      })
+    });
+  }
+
+  // 28. Internacionalización por programa (top 8)
+  {
+    const data = (CURRENT_PERIODO === 'P1') ? (DB_P1.intl_por_programa[CURRENT_SEDE] || {}) : {};
+    const sorted = Object.entries(data).sort((a,b) => b[1]-a[1]).slice(0, 8);
+    const labels = sorted.map(e => e[0]);
+    const vals = sorted.map(e => e[1]);
+    makeChart('ch-intl', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 40)), datasets: [{ data: vals, backgroundColor: COLORS.teal_mid, borderRadius: 2 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: {
+          x: { grid: { color: '#f0eee8' }, max: 100, ticks: { callback: (v) => v + '%' } },
+          y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+        },
+        plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.parsed.x}% interés` } } }
+      })
+    });
+  }
+
+  // 29. Hábitos (% Siempre + Casi siempre)
+  {
+    const data = D('habitos');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-habitos', {
+      type: 'bar',
+      data: { labels, datasets: [{ data: vals, backgroundColor: COLORS.teal_mid, borderRadius: 2 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: {
+          x: { grid: { color: '#f0eee8' }, max: 100, ticks: { callback: (v) => v + '%' } },
+          y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+        },
+        plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.parsed.x.toFixed(1)}% de los estudiantes lo hace siempre o casi siempre` } } }
+      })
+    });
+  }
+
+  // 30. Auto-percepción (% De acuerdo + Totalmente de acuerdo)
+  {
+    const data = D('autopercepcion');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-auto', {
+      type: 'bar',
+      data: { labels, datasets: [{ data: vals, backgroundColor: COLORS.warm, borderRadius: 2 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: {
+          x: { grid: { color: '#f0eee8' }, max: 100, ticks: { callback: (v) => v + '%' } },
+          y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+        },
+        plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.parsed.x.toFixed(1)}% de acuerdo o totalmente de acuerdo` } } }
+      })
+    });
+  }
+
+  // 31. Situación educativa último año (solo P2)
+  {
+    const data = D('situacion_educativa');
+    const sorted = Object.entries(data).sort((a,b) => b[1]-a[1]);
+    const labels = sorted.map(e => e[0]);
+    const vals = sorted.map(e => e[1]);
+    makeChart('ch-situ-edu', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 40)), datasets: [{ data: vals, backgroundColor: COLORS.teal_mid, borderRadius: 2, barThickness: 24 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+      })
+    });
+  }
+
+  // 32. Plataformas virtuales académicas (solo P2)
+  {
+    const data = D('plataformas_virtuales');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-plataformas', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 45)), datasets: [{ data: vals, backgroundColor: COLORS.gold, borderRadius: 2, barThickness: 24 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+      })
+    });
+  }
+
+  // 33. Experiencias internacionales en enseñanza media (solo P2)
+  {
+    const data = D('intl_media');
+    const [labels, vals] = obj2arr(data);
+    makeChart('ch-intl-media', {
+      type: 'bar',
+      data: { labels: labels.map(l => shorten(l, 40)), datasets: [{ data: vals, backgroundColor: COLORS.rose, borderRadius: 2, barThickness: 20 }] },
+      options: baseOptions({
+        indexAxis: 'y',
+        scales: { x: { grid: { color: '#f0eee8' } }, y: { grid: { display: false }, ticks: { font: { size: 11 } } } }
+      })
+    });
+  }
+}
+
+// =====================================================
+// SISTEMA DE TABS DE SEDE
+// =====================================================
+const SEDE_LABELS = {
+  UAI: { name: 'Panorama General — UAI', short: 'UAI' },
+  STGO: { name: 'Sede Santiago — Peñalolén', short: 'Santiago' },
+  VINA: { name: 'Sede Viña del Mar', short: 'Viña' }
+};
+
+function get(d, k, def=0) { return (d && d[k] !== undefined) ? d[k] : def; }
+function sumValues(obj) { return Object.values(obj || {}).reduce((a,b) => a + (b||0), 0); }
+
+function updateKPIs() {
+  const db = getDB();
+  const t = db._totals;
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+  setText('tab-num-uai', fmt(t.UAI));
+  setText('tab-sub-uai', CURRENT_PERIODO === 'P1' ? 'UAI · Total cohorte' : 'UAI · Total del período');
+  setText('tab-num-stgo', fmt(t.STGO));
+  setText('tab-sub-stgo', fmtPct(t.STGO / t.UAI * 100) + ' del total');
+  setText('tab-num-vina', fmt(t.VINA));
+  setText('tab-sub-vina', fmtPct(t.VINA / t.UAI * 100) + ' del total');
+}
+
+function updateContextBanner() {
+  const banner = document.getElementById('sede-context');
+  const name = document.getElementById('sede-context-name');
+  if (!banner || !name) return;
+  if (CURRENT_SEDE === 'UAI') {
+    banner.classList.remove('show');
+  } else {
+    banner.classList.add('show');
+    name.textContent = SEDE_LABELS[CURRENT_SEDE].name + (CURRENT_PERIODO === 'P2' ? ' · Período 2026/2' : '');
+  }
+}
+
+// Computa los valores dinámicos para las cards
+function computeDyn(key) {
+  const sede = CURRENT_SEDE;
+  const db = getDB();
+  const t = getTotal();
+  const totalPeriodo = db._totals.UAI;
+
+  // 'sexo' no existe en ninguno de los dos Excel de 2026/2 (no se recolectó ese dato)
+  const sex = (CURRENT_PERIODO === 'P1') ? (DB_P1.sexo[sede] || {}) : {};
+  const smSx = (CURRENT_PERIODO === 'P1') ? (DB_P1.salud_mental_por_sexo[sede] || {}) : {};
+  const estab = D('establecimiento');
+  const ingr = D('ingreso');
+  const fin = D('financiamiento');
+  const sm = D('salud_mental');
+  const ia = D('ia_uso');
+  const iaT = D('ia_herramienta');
+  const intl = D('intl_interes');
+  const canal = D('canal');
+  const apren = D('aprendizaje');
+  const prep = db.prep_acad_promedio[sede];
+  const prepL = db.prep_acad_levels[sede] || {};
+
+  // Salud mental específica por sede (no depende de CURRENT_SEDE, siempre compara Santiago vs Viña)
+  const smStgo = db.salud_mental.STGO || {};
+  const smVina = db.salud_mental.VINA || {};
+
+  switch(key) {
+    case 'stgo-total': case 'stgo-total-2': return fmt(db._totals.STGO);
+    case 'vina-total': case 'vina-total-2': return fmt(db._totals.VINA);
+    case 'total-cohorte': return fmt(db._totals.UAI);
+    case 'stgo-pct': return fmtPct(db._totals.STGO / totalPeriodo * 100);
+    case 'vina-pct': return fmtPct(db._totals.VINA / totalPeriodo * 100);
+
+    case 'sexo-m': return fmt(get(sex, 'M'));
+    case 'sexo-m-pct': return fmtPct(get(sex,'M')/t*100);
+    case 'sexo-f': return fmt(get(sex, 'F'));
+    case 'sexo-f-pct': return fmtPct(get(sex,'F')/t*100);
+
+    case 'prep-prom': return (prep || 0).toFixed(2).replace('.', ',');
+    case 'prep-alto': return fmtPct(get(prepL, 'alto_pct', 0));
+    case 'prep-bajo': return fmtPct(get(prepL, 'bajo_pct', 0));
+
+    case 'sm-pct': return fmtPct(get(sm,'Si')/t*100);
+    case 'sm-n': return fmt(get(sm,'Si'));
+    case 'sm-f': return fmtPct(get(smSx, 'F', 0));
+    case 'sm-m': return fmtPct(get(smSx, 'M', 0));
+    case 'sm-stgo-pct': return fmtPct(get(smStgo,'Si')/db._totals.STGO*100);
+    case 'sm-stgo-n': return fmt(get(smStgo,'Si'));
+    case 'sm-vina-pct': return fmtPct(get(smVina,'Si')/db._totals.VINA*100);
+    case 'sm-vina-n': return fmt(get(smVina,'Si'));
+
+    case 'pie-pct': return fmtPct((db.pie_pct && db.pie_pct[sede]) || 0);
+    case 'deportista-pct': return fmtPct((db.deportista_pct && db.deportista_pct[sede]) || 0);
+    case 'trayectoria-pct': return fmtPct((db.trayectoria_previa_pct && db.trayectoria_previa_pct[sede]) || 0);
+
+    case 'ia-frec': return fmtPct(get(ia,'Sí, con frecuencia')/t*100);
+    case 'ia-frec-n': return fmt(get(ia,'Sí, con frecuencia'));
+    case 'ia-ocas': return fmtPct(get(ia,'Sí, ocasionalmente')/t*100);
+    case 'ia-ocas-n': return fmt(get(ia,'Sí, ocasionalmente'));
+    case 'ia-nunca': return fmtPct(get(ia,'No, nunca')/t*100);
+    case 'ia-nunca-n': return fmt(get(ia,'No, nunca'));
+    case 'chatgpt-pct': return fmtPct(get(iaT,'ChatGPT')/t*100);
+
+    case 'intl-pct': return fmtPct(get(intl,'Sí')/t*100);
+    case 'intl-n': return fmt(get(intl,'Sí'));
+
+    case 'instagram-pct': return fmtPct(get(canal,'Instagram')/t*100);
+    case 'correo-pct': return fmtPct(get(canal,'Correo electónico')/t*100);
+
+    case 'aprende-mix': return fmtPct(get(apren,'Aprenderé alternando las tres opciones anteriores')/t*100);
+
+    default: return '';
+  }
+}
+
+function updateDynamicNumbers() {
+  document.querySelectorAll('[data-dyn]').forEach(el => {
+    const v = computeDyn(el.dataset.dyn);
+    if (v !== '') el.textContent = v;
+  });
+}
+
+function updateConclusionBlocks() {
+  const sede = CURRENT_SEDE;
+  const periodo = CURRENT_PERIODO;
+  document.querySelectorAll('.conc-block').forEach(b => {
+    const matches = (b.dataset.periodo === periodo) && (b.dataset.sede === sede);
+    b.style.display = matches ? '' : 'none';
+  });
+  const note = document.getElementById('conc-sede-note');
+  if (note) {
+    const db = getDB();
+    const t = db._totals;
+    const periodoLabel = periodo === 'P1' ? '2026/1' : '2026/2';
+    if (sede === 'UAI') {
+      note.textContent = 'Vista actual: panorama general de la cohorte ' + periodoLabel + '.';
+    } else if (sede === 'STGO') {
+      note.textContent = 'Vista actual: Sede Santiago — Peñalolén, período ' + periodoLabel + ' (' + fmt(t.STGO) + ' estudiantes · ' + fmtPct(t.STGO/t.UAI*100) + ' del total).';
+    } else if (sede === 'VINA') {
+      note.textContent = 'Vista actual: Sede Viña del Mar, período ' + periodoLabel + ' (' + fmt(t.VINA) + ' estudiantes · ' + fmtPct(t.VINA/t.UAI*100) + ' del total).';
+    }
+  }
+}
+
+function switchSede(sede) {
+  const db = getDB();
+  if (!db._totals[sede] || sede === CURRENT_SEDE) return;
+  CURRENT_SEDE = sede;
+  document.querySelectorAll('.sede-tab').forEach(b => {
+    const isActive = b.dataset.sede === sede;
+    b.classList.toggle('active', isActive);
+    b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+  updateKPIs();
+  updateContextBanner();
+  updateDynamicNumbers();
+  updateConclusionBlocks();
+  renderAll();
+  // Scroll al contenido
+  const nav = document.querySelector('.nav');
+  if (nav) window.scrollTo({ top: nav.offsetTop - 80, behavior: 'smooth' });
+}
+
+function switchPeriodo(periodo) {
+  if (periodo === CURRENT_PERIODO) return;
+  CURRENT_PERIODO = periodo;
+
+  // Actualizar clase en body para mostrar/ocultar bloques p1-only / p2-only
+  document.body.classList.remove('periodo-P1', 'periodo-P2');
+  document.body.classList.add('periodo-' + periodo);
+
+  // Actualizar tabs de periodo
+  document.querySelectorAll('.periodo-tab').forEach(b => {
+    const isActive = b.dataset.periodo === periodo;
+    b.classList.toggle('active', isActive);
+    b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+
+  // Al cambiar de periodo, volvemos siempre al panorama general (UAI) de ese periodo
+  CURRENT_SEDE = 'UAI';
+  document.querySelectorAll('.sede-tab').forEach(b => {
+    const isActive = b.dataset.sede === 'UAI';
+    b.classList.toggle('active', isActive);
+    b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+
+  updateKPIs();
+  updateContextBanner();
+  updateDynamicNumbers();
+  updateConclusionBlocks();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =====================================================
+// INICIALIZACIÓN
+// =====================================================
+// Estado inicial del body (para reglas CSS .p1-only / .p2-only)
+document.body.classList.add('periodo-P1');
+
+// Listeners de tabs de sede
+document.querySelectorAll('.sede-tab').forEach(btn => {
+  btn.addEventListener('click', () => switchSede(btn.dataset.sede));
+});
+
+// Listeners de tabs de periodo
+document.querySelectorAll('.periodo-tab').forEach(btn => {
+  btn.addEventListener('click', () => switchPeriodo(btn.dataset.periodo));
+});
+
+// Render inicial
+updateKPIs();
+updateDynamicNumbers();
+updateConclusionBlocks();
+renderAll();
+
+// Nav scroll spy
+const navLinks = document.querySelectorAll('.nav a');
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let curr = '';
+  sections.forEach(s => {
+    const top = s.offsetTop - 100;
+    if (window.scrollY >= top) curr = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + curr);
+  });
+});
+
+</script>
+</body>
+</html>
